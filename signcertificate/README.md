@@ -89,7 +89,7 @@ The full reference is on [pkg.go.dev](https://pkg.go.dev/github.com/evcorehq/ocp
 This package is part of [`ocpp21messages`](../README.md).
 
 _This file comes from the Go source: change the package comment or the example,
-then run `pkgreadme`._
+then run `make readmes`._
 
 [types.CertificateHashDataType]: https://pkg.go.dev/github.com/evcorehq/ocpp21types#CertificateHashDataType
 [types.CertificateSigningUseEnumType]: https://pkg.go.dev/github.com/evcorehq/ocpp21types#CertificateSigningUseEnumType
