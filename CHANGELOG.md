@@ -43,6 +43,9 @@ section and links the pull request.
 - `scripts/annotate-go-diagnostics.sh` also works with bash 3.2, the version of
   macOS. Its tests failed there, so `scripts/release.sh` stopped before the tag.
   ([#21](https://github.com/evcorehq/ocpp21messages/pull/21))
+- Dependabot looks for new versions on the first day of every other month, at
+  00:00 UTC, and no longer every Monday.
+  ([#24](https://github.com/evcorehq/ocpp21messages/pull/24))
 
 ## [1.1.0] - 2026-12-20
 
