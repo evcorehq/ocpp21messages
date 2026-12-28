@@ -1,6 +1,9 @@
 // Package metervalues implements the OCPP 2.1 MeterValues message (Part 2,
 // Messages, section 1.43): MeterValuesRequest and MeterValuesResponse.
 //
+// The request goes from the Charging Station to the CSMS. It sends meter
+// samples outside a transaction.
+//
 // MeterValuesRequest (section 1.43.1): "This contains the field definition of
 // the MeterValuesRequest PDU sent by the Charging Station to the CSMS. This
 // message might be removed in a future version of OCPP. It will be replaced by

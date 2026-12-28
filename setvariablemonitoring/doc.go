@@ -2,6 +2,9 @@
 // message (Part 2, Messages, section 1.80): SetVariableMonitoringRequest and
 // SetVariableMonitoringResponse.
 //
+// The request goes from the CSMS to the Charging Station. It sets monitors on
+// variables.
+//
 // SetVariableMonitoringRequest (section 1.80.1): "This contains the field
 // definition of the SetVariableMonitoringRequest PDU sent by the CSMS to the
 // Charging Station."

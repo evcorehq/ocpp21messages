@@ -17,6 +17,14 @@ section and links the pull request.
 
 ## [Unreleased]
 
+### Documentation
+
+- The overview of the module lists every message by its sender, with a link
+  and one line on what it does, and has a runnable example. Each message
+  package says which side sends the request and why.
+- Every package has a README, written from its Go comments and examples by
+  `make readmes`. CI fails when one is out of date (`make lint-readmes`).
+
 ### Build System
 
 - Add bats tests of the release scripts (`scripts/*.bats`, from the shared

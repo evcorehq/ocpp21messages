@@ -1,6 +1,9 @@
 // Package getvariables implements the OCPP 2.1 GetVariables message (Part 2,
 // Messages, section 1.39): GetVariablesRequest and GetVariablesResponse.
 //
+// The request goes from the CSMS to the Charging Station. It reads variables
+// of the device model.
+//
 // GetVariablesRequest (section 1.39.1): "This contains the field definition of
 // the GetVariablesRequest PDU sent by the CSMS to the Charging Station."
 //

@@ -2,6 +2,9 @@
 // (Part 2, Messages, section 1.77): SetMonitoringBaseRequest and
 // SetMonitoringBaseResponse.
 //
+// The request goes from the CSMS to the Charging Station. It activates a
+// predefined set of monitors.
+//
 // SetMonitoringBaseRequest (section 1.77.1): "This contains the field
 // definition of the SetMonitoringBaseRequest PDU sent by the CSMS to the
 // Charging Station."

@@ -2,6 +2,9 @@
 // 2, Messages, section 1.12): ClearDERControlRequest and
 // ClearDERControlResponse.
 //
+// The request goes from the CSMS to the Charging Station. It removes
+// distributed energy resource (DER) controls.
+//
 // # Messages
 //
 // Build the request with [NewRequest] and [RequestFields], and the response

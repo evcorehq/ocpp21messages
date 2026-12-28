@@ -2,6 +2,9 @@
 // message (Part 2, Messages, section 1.90): UsePriorityChargingRequest and
 // UsePriorityChargingResponse.
 //
+// The request goes from the CSMS to the Charging Station. It switches a
+// transaction to priority charging, or back.
+//
 // UsePriorityChargingRequest (section 1.90.1): "(2.1) Message sent by CSMS to
 // tell Charging Station to switch to the priority charging profile, that allows
 // for the maximum possible current or power under current circumstances.

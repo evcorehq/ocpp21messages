@@ -2,6 +2,9 @@
 // (Part 2, Messages, section 1.7): CertificateSignedRequest and
 // CertificateSignedResponse.
 //
+// The request goes from the CSMS to the Charging Station. It delivers the
+// certificate that the station asked for with SignCertificate.
+//
 // CertificateSignedRequest (section 1.7.1): "This contains the field definition
 // of the CertificateSignedRequest PDU sent by the CSMS to the Charging
 // Station."

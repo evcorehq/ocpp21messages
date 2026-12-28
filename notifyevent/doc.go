@@ -1,6 +1,9 @@
 // Package notifyevent implements the OCPP 2.1 NotifyEvent message (Part 2,
 // Messages, section 1.52): NotifyEventRequest and NotifyEventResponse.
 //
+// The request goes from the Charging Station to the CSMS. It reports events of
+// the device model and its monitors.
+//
 // NotifyEventRequest (section 1.52.1): "This contains the field definition of
 // the NotifyEventRequest PDU sent by the Charging Station to the CSMS."
 //

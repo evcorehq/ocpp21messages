@@ -3,6 +3,9 @@
 // PublishFirmwareStatusNotificationRequest and
 // PublishFirmwareStatusNotificationResponse.
 //
+// The request goes from the Charging Station to the CSMS. It reports the
+// progress of PublishFirmware.
+//
 // PublishFirmwareStatusNotificationRequest (section 1.61.1): "This contains the
 // field definition of the PublishFirmwareStatusNotificationRequest PDU sent by
 // the Charging Station to the CSMS."

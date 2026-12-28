@@ -2,6 +2,9 @@
 // message (Part 2, Messages, section 1.49): NotifyDisplayMessagesRequest and
 // NotifyDisplayMessagesResponse.
 //
+// The request goes from the Charging Station to the CSMS. It sends the
+// messages that GetDisplayMessages asked for.
+//
 // NotifyDisplayMessagesRequest (section 1.49.1): "This contains the field
 // definition of the NotifyDisplayMessagesRequest PDU sent by the Charging
 // Station to the CSMS."

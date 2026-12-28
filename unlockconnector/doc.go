@@ -2,6 +2,9 @@
 // 2, Messages, section 1.86): UnlockConnectorRequest and
 // UnlockConnectorResponse.
 //
+// The request goes from the CSMS to the Charging Station. It unlocks a
+// connector.
+//
 // UnlockConnectorRequest (section 1.86.1): "This contains the field definition
 // of the UnlockConnectorRequest PDU sent by the CSMS to the Charging Station."
 //

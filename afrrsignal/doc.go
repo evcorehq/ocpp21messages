@@ -1,6 +1,9 @@
 // Package afrrsignal implements the OCPP 2.1 AFRRSignal message (Part 2,
 // Messages, section 1.2): AFRRSignalRequest and AFRRSignalResponse.
 //
+// The request goes from the CSMS to the Charging Station. It passes on an
+// automatic frequency restoration reserve (aFRR) signal.
+//
 // AFRRSignalRequest (section 1.2.1): "(2.1) This message passes an aFRR signal
 // on to the charging station. Charging station uses the value of signal to
 // select a matching power value from the v2xSignalWattCurve in the

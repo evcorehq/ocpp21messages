@@ -2,6 +2,9 @@
 // message (Part 2, Messages, section 1.55): NotifyPriorityChargingRequest and
 // NotifyPriorityChargingResponse.
 //
+// The request goes from the Charging Station to the CSMS. It reports that
+// priority charging starts or stops.
+//
 // NotifyPriorityChargingRequest (section 1.55.1): "(2.1) Message sent by
 // Charging Station to notify CSMS that it has switched to the priority charging
 // profile, that allows for the maximum possible current or power under current

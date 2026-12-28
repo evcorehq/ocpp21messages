@@ -2,6 +2,9 @@
 // ReservationStatusUpdate message (Part 2, Messages, section 1.68):
 // ReservationStatusUpdateRequest and ReservationStatusUpdateResponse.
 //
+// The request goes from the Charging Station to the CSMS. It reports that a
+// reservation expired or was removed.
+//
 // ReservationStatusUpdateRequest (section 1.68.1): "This contains the field
 // definition of the ReservationStatusUpdateRequest PDU sent by the Charging
 // Station to the CSMS."

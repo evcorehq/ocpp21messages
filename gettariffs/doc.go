@@ -1,6 +1,9 @@
 // Package gettariffs implements the OCPP 2.1 GetTariffs message (Part 2,
 // Messages, section 1.37): GetTariffsRequest and GetTariffsResponse.
 //
+// The request goes from the CSMS to the Charging Station. It asks for the
+// tariffs that are set on the station.
+//
 // # Messages
 //
 // Build the request with [NewRequest] and [RequestFields], and the response

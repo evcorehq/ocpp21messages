@@ -2,6 +2,9 @@
 // message (Part 2, Messages, section 1.27): GetChargingProfilesRequest and
 // GetChargingProfilesResponse.
 //
+// The request goes from the CSMS to the Charging Station. It asks for the
+// charging profiles that the station holds.
+//
 // GetChargingProfilesRequest (section 1.27.1): "The message
 // GetChargingProfilesRequest can be used by the CSMS to request installed
 // charging profiles from the Charging Station. The charging profiles will then

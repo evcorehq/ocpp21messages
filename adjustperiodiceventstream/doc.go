@@ -2,6 +2,9 @@
 // AdjustPeriodicEventStream message (Part 2, Messages, section 1.1):
 // AdjustPeriodicEventStreamRequest and AdjustPeriodicEventStreamResponse.
 //
+// The request goes from the CSMS to the Charging Station. It changes how often
+// the events of a periodic event stream arrive.
+//
 // # Messages
 //
 // Build the request with [NewRequest] and [RequestFields], and the response

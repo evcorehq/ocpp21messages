@@ -2,6 +2,9 @@
 // NotifyEVChargingSchedule message (Part 2, Messages, section 1.51):
 // NotifyEVChargingScheduleRequest and NotifyEVChargingScheduleResponse.
 //
+// The request goes from the Charging Station to the CSMS. It passes on the
+// charging schedule that the vehicle plans.
+//
 // NotifyEVChargingScheduleRequest (section 1.51.1): "The Charging Station uses
 // this message to communicate the charging schedule as calculated by the EV to
 // the CSMS."

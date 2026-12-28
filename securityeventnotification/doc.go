@@ -2,6 +2,9 @@
 // SecurityEventNotification message (Part 2, Messages, section 1.71):
 // SecurityEventNotificationRequest and SecurityEventNotificationResponse.
 //
+// The request goes from the Charging Station to the CSMS. It reports a
+// security event.
+//
 // SecurityEventNotificationRequest (section 1.71.1): "Sent by the Charging
 // Station to the CSMS in case of a security event."
 //

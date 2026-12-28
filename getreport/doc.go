@@ -1,6 +1,9 @@
 // Package getreport implements the OCPP 2.1 GetReport message (Part 2,
 // Messages, section 1.36): GetReportRequest and GetReportResponse.
 //
+// The request goes from the CSMS to the Charging Station. It asks for the
+// variables of selected components.
+//
 // GetReportRequest (section 1.36.1): "This contains the field definition of the
 // GetReportRequest PDU sent by the CSMS to the Charging Station."
 //

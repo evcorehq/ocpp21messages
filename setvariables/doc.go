@@ -1,6 +1,9 @@
 // Package setvariables implements the OCPP 2.1 SetVariables message (Part 2,
 // Messages, section 1.81): SetVariablesRequest and SetVariablesResponse.
 //
+// The request goes from the CSMS to the Charging Station. It writes variables
+// of the device model.
+//
 // SetVariablesRequest (section 1.81.1): "This contains the field definition of
 // the SetVariablesRequest PDU sent by the CSMS to the Charging Station."
 //

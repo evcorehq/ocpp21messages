@@ -2,6 +2,9 @@
 // message (Part 2, Messages, section 1.14): ClearedChargingLimitRequest and
 // ClearedChargingLimitResponse.
 //
+// The request goes from the Charging Station to the CSMS. It reports that an
+// external charging limit no longer applies.
+//
 // ClearedChargingLimitRequest (section 1.14.1): "This contains the field
 // definition of the ClearedChargingLimitRequest PDU sent by the Charging
 // Station to the CSMS."

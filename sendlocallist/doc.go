@@ -1,6 +1,9 @@
 // Package sendlocallist implements the OCPP 2.1 SendLocalList message (Part 2,
 // Messages, section 1.72): SendLocalListRequest and SendLocalListResponse.
 //
+// The request goes from the CSMS to the Charging Station. It sends the Local
+// Authorization List, whole or as changes.
+//
 // SendLocalListRequest (section 1.72.1): "This contains the field definition of
 // the SendLocalListRequest PDU sent by the CSMS to the Charging Station. If no
 // (empty) localAuthorizationList is given and the updateType is Full, all

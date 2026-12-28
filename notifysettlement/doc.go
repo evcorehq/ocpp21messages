@@ -2,6 +2,9 @@
 // (Part 2, Messages, section 1.57): NotifySettlementRequest and
 // NotifySettlementResponse.
 //
+// The request goes from the Charging Station to the CSMS. It reports the
+// settlement of a payment at the station.
+//
 // # Messages
 //
 // Build the request with [NewRequest] and [RequestFields], and the response

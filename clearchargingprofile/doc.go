@@ -2,6 +2,9 @@
 // message (Part 2, Messages, section 1.11): ClearChargingProfileRequest and
 // ClearChargingProfileResponse.
 //
+// The request goes from the CSMS to the Charging Station. It removes charging
+// profiles.
+//
 // ClearChargingProfileRequest (section 1.11.1): "This contains the field
 // definition of the ClearChargingProfileRequest PDU sent by the CSMS to the
 // Charging Station. The CSMS can use this message to clear (remove) either a

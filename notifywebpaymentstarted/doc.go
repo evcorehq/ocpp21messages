@@ -2,6 +2,9 @@
 // NotifyWebPaymentStarted message (Part 2, Messages, section 1.58):
 // NotifyWebPaymentStartedRequest and NotifyWebPaymentStartedResponse.
 //
+// The request goes from the CSMS to the Charging Station. It tells the station
+// that a driver started a web payment for an EVSE.
+//
 // # Messages
 //
 // Build the request with [NewRequest] and [RequestFields], and the response

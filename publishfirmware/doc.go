@@ -2,6 +2,9 @@
 // 2, Messages, section 1.60): PublishFirmwareRequest and
 // PublishFirmwareResponse.
 //
+// The request goes from the CSMS to the Local Controller. It makes a firmware
+// file available to the stations of a Local Controller.
+//
 // PublishFirmwareRequest (section 1.60.1): "This contains the field definition
 // of the PublishFirmwareRequest PDU sent by the CSMS to the Local Controller."
 //

@@ -2,6 +2,9 @@
 // ClearVariableMonitoring message (Part 2, Messages, section 1.16):
 // ClearVariableMonitoringRequest and ClearVariableMonitoringResponse.
 //
+// The request goes from the CSMS to the Charging Station. It removes monitors
+// from variables.
+//
 // ClearVariableMonitoringRequest (section 1.16.1): "This contains the field
 // definition of the ClearVariableMonitoringRequest PDU sent by the CSMS to the
 // Charging Station."

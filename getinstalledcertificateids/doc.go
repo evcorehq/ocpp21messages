@@ -2,6 +2,9 @@
 // GetInstalledCertificateIds message (Part 2, Messages, section 1.31):
 // GetInstalledCertificateIdsRequest and GetInstalledCertificateIdsResponse.
 //
+// The request goes from the CSMS to the Charging Station. It lists the
+// certificates installed in the station.
+//
 // GetInstalledCertificateIdsRequest (section 1.31.1): "Used by the CSMS to
 // request an overview of the installed certificates on a Charging Station."
 //

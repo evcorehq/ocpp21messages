@@ -2,6 +2,9 @@
 // (Part 2, Messages, section 1.78): SetMonitoringLevelRequest and
 // SetMonitoringLevelResponse.
 //
+// The request goes from the CSMS to the Charging Station. It sets the severity
+// from which the station reports events.
+//
 // SetMonitoringLevelRequest (section 1.78.1): "This contains the field
 // definition of the SetMonitoringLevelRequest PDU sent by the CSMS to the
 // Charging Station."

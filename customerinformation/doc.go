@@ -2,6 +2,9 @@
 // message (Part 2, Messages, section 1.19): CustomerInformationRequest and
 // CustomerInformationResponse.
 //
+// The request goes from the CSMS to the Charging Station. It asks for the data
+// the station holds about a customer, or clears it.
+//
 // # Messages
 //
 // Build the request with [NewRequest] and [RequestFields], and the response

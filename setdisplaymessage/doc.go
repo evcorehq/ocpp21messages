@@ -2,6 +2,9 @@
 // (Part 2, Messages, section 1.76): SetDisplayMessageRequest and
 // SetDisplayMessageResponse.
 //
+// The request goes from the CSMS to the Charging Station. It sets a message
+// for the display.
+//
 // SetDisplayMessageRequest (section 1.76.1): "This contains the field
 // definition of the SetDisplayMessageRequest PDU sent by the CSMS to the
 // Charging Station. The CSMS asks the Charging Station to configure a new

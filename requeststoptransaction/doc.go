@@ -2,6 +2,9 @@
 // message (Part 2, Messages, section 1.67): RequestStopTransactionRequest and
 // RequestStopTransactionResponse.
 //
+// The request goes from the CSMS to the Charging Station. It asks the station
+// to stop a transaction.
+//
 // RequestStopTransactionRequest (section 1.67.1): "This contains the field
 // definitions of the RequestStopTransactionRequest PDU sent to Charging Station
 // by CSMS."

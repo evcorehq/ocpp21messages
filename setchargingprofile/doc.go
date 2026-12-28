@@ -2,6 +2,9 @@
 // (Part 2, Messages, section 1.73): SetChargingProfileRequest and
 // SetChargingProfileResponse.
 //
+// The request goes from the CSMS to the Charging Station. It sets a charging
+// profile on an EVSE.
+//
 // SetChargingProfileRequest (section 1.73.1): "This contains the field
 // definition of the SetChargingProfileRequest PDU sent by the CSMS to the
 // Charging Station. The CSMS uses this message to send charging profiles to a

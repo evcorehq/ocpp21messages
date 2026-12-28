@@ -2,6 +2,9 @@
 // message (Part 2, Messages, section 1.34): GetMonitoringReportRequest and
 // GetMonitoringReportResponse.
 //
+// The request goes from the CSMS to the Charging Station. It asks for the
+// monitors that are set.
+//
 // GetMonitoringReportRequest (section 1.34.1): "This contains the field
 // definition of the GetMonitoringReportRequest PDU sent by the CSMS to the
 // Charging Station."

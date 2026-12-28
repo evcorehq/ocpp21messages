@@ -1,6 +1,9 @@
 // Package notifyderalarm implements the OCPP 2.1 NotifyDERAlarm message (Part
 // 2, Messages, section 1.47): NotifyDERAlarmRequest and NotifyDERAlarmResponse.
 //
+// The request goes from the Charging Station to the CSMS. It reports that a
+// DER alarm starts or ends.
+//
 // NotifyDERAlarmResponse (section 1.47.2): "This message has no fields."
 //
 // # Messages

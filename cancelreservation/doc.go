@@ -2,6 +2,9 @@
 // (Part 2, Messages, section 1.6): CancelReservationRequest and
 // CancelReservationResponse.
 //
+// The request goes from the CSMS to the Charging Station. It cancels a
+// reservation.
+//
 // CancelReservationRequest (section 1.6.1): "This contains the field definition
 // of the CancelReservationRequest PDU sent by the CSMS to the Charging
 // Station."

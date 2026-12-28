@@ -2,6 +2,9 @@
 // NotifyCustomerInformation message (Part 2, Messages, section 1.46):
 // NotifyCustomerInformationRequest and NotifyCustomerInformationResponse.
 //
+// The request goes from the Charging Station to the CSMS. It sends the data
+// that CustomerInformation asked for.
+//
 // # Messages
 //
 // Build the request with [NewRequest] and [RequestFields], and the response
