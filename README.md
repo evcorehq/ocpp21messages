@@ -278,7 +278,7 @@ target for `FUZZ_TIME`; `make test-bench` runs the benchmarks.
 
 CI runs every level once under the race detector, holds each package to
 90% statement coverage, and checks the level of each test file. The
-Weekly workflow fuzzes and benchmarks.
+Full tests workflow fuzzes and benchmarks.
 
 The fuzz targets, the race tests and the benchmarks of a message sit in
 its package. They start from `internal/testutil/sample`, which builds a
@@ -324,8 +324,8 @@ except for the module name.
 | Workflow | When it runs |
 |---|---|
 | CI | Every pull request to `main` and every push to `main` |
-| Weekly Security (`govulncheck`, `go mod verify`) | Every pull request, every push to `main`, Sundays 06:00 UTC |
-| Weekly (tests on Linux, macOS and Windows; fuzz and benchmarks) | Every push to a `release/` branch, Sundays 06:00 UTC, on demand |
+| Security (`govulncheck`, `go mod verify`) | Every pull request, every push to `main`, Sundays 06:00 UTC |
+| Full tests (tests on Linux, macOS and Windows; fuzz and benchmarks) | Every push to a `release/` branch, Sundays 06:00 UTC, on demand |
 | Go Report Card | Every tag |
 | Release | Every pushed `v*` tag |
 
