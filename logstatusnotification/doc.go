@@ -2,6 +2,9 @@
 // message (Part 2, Messages, section 1.42): LogStatusNotificationRequest and
 // LogStatusNotificationResponse.
 //
+// The request goes from the Charging Station to the CSMS. It reports the
+// progress of a log upload.
+//
 // LogStatusNotificationRequest (section 1.42.1): "This contains the field
 // definition of the LogStatusNotificationRequest PDU sent by the Charging
 // Station to the CSMS."

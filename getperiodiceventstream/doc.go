@@ -2,6 +2,9 @@
 // message (Part 2, Messages, section 1.35): GetPeriodicEventStreamRequest and
 // GetPeriodicEventStreamResponse.
 //
+// The request goes from the CSMS to the Charging Station. It lists the open
+// periodic event streams.
+//
 // # Messages
 //
 // Build the request with [NewRequest] and [RequestFields], and the response

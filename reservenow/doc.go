@@ -1,6 +1,9 @@
 // Package reservenow implements the OCPP 2.1 ReserveNow message (Part 2,
 // Messages, section 1.69): ReserveNowRequest and ReserveNowResponse.
 //
+// The request goes from the CSMS to the Charging Station. It reserves an EVSE
+// for an identifier.
+//
 // ReserveNowRequest (section 1.69.1): "This contains the field definition of
 // the ReserveNowRequest PDU sent by the CSMS to the Charging Station."
 //

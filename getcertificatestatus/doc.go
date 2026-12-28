@@ -2,6 +2,9 @@
 // message (Part 2, Messages, section 1.26): GetCertificateStatusRequest and
 // GetCertificateStatusResponse.
 //
+// The request goes from the Charging Station to the CSMS. It asks for the OCSP
+// revocation status of a certificate.
+//
 // GetCertificateStatusRequest (section 1.26.1): "This contains the field
 // definition of the GetCertificateStatusRequest PDU sent by the Charging
 // Station to the CSMS."

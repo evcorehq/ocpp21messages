@@ -1,6 +1,9 @@
 // Package datatransfer implements the OCPP 2.1 DataTransfer message (Part 2,
 // Messages, section 1.20): DataTransferRequest and DataTransferResponse.
 //
+// Either side sends the request. It carries data that OCPP does not define,
+// for one vendor.
+//
 // DataTransferRequest (section 1.20.1): "This contains the field definition of
 // the DataTransferRequest PDU sent either by the CSMS to the Charging Station
 // or vice versa."

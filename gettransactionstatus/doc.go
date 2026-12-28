@@ -2,6 +2,9 @@
 // message (Part 2, Messages, section 1.38): GetTransactionStatusRequest and
 // GetTransactionStatusResponse.
 //
+// The request goes from the CSMS to the Charging Station. It asks whether
+// messages of a transaction are still in the queue.
+//
 // GetTransactionStatusRequest (section 1.38.1): "With this message, the CSMS
 // can ask the Charging Station whether it has transaction-related messages
 // waiting to be delivered to the CSMS. When a transactionId is provided, only

@@ -2,6 +2,9 @@
 // GetCertificateChainStatus message (Part 2, Messages, section 1.25):
 // GetCertificateChainStatusRequest and GetCertificateChainStatusResponse.
 //
+// The request goes from the Charging Station to the CSMS. It asks for the
+// revocation status of a chain of certificates.
+//
 // # Messages
 //
 // Build the request with [NewRequest] and [RequestFields], and the response

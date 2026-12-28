@@ -2,6 +2,9 @@
 // OpenPeriodicEventStream message (Part 2, Messages, section 1.59):
 // OpenPeriodicEventStreamRequest and OpenPeriodicEventStreamResponse.
 //
+// The request goes from the Charging Station to the CSMS. It opens a periodic
+// event stream for a monitored variable.
+//
 // # Messages
 //
 // Build the request with [NewRequest] and [RequestFields], and the response

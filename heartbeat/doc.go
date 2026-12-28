@@ -1,6 +1,9 @@
 // Package heartbeat implements the OCPP 2.1 Heartbeat message (Part 2,
 // Messages, section 1.40): HeartbeatRequest and HeartbeatResponse.
 //
+// The request goes from the Charging Station to the CSMS. It shows that the
+// station is alive, and asks for the current time.
+//
 // HeartbeatRequest (section 1.40.1): "This contains the field definition of the
 // HeartbeatRequest PDU sent by the Charging Station to the CSMS. No fields are
 // defined."

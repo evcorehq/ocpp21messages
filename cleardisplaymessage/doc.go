@@ -2,6 +2,9 @@
 // message (Part 2, Messages, section 1.13): ClearDisplayMessageRequest and
 // ClearDisplayMessageResponse.
 //
+// The request goes from the CSMS to the Charging Station. It removes a message
+// from the display.
+//
 // ClearDisplayMessageRequest (section 1.13.1): "This contains the field
 // definition of the ClearDisplayMessageRequest PDU sent by the CSMS to the
 // Charging Station. The CSMS asks the Charging Station to clear a display

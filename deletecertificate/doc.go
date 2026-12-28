@@ -2,6 +2,9 @@
 // (Part 2, Messages, section 1.21): DeleteCertificateRequest and
 // DeleteCertificateResponse.
 //
+// The request goes from the CSMS to the Charging Station. It deletes a
+// certificate from the station.
+//
 // DeleteCertificateRequest (section 1.21.1): "Used by the CSMS to request
 // deletion of an installed certificate on a Charging Station."
 //

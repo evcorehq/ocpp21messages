@@ -2,6 +2,9 @@
 // (Part 2, Messages, section 1.64): ReportDERControlRequest and
 // ReportDERControlResponse.
 //
+// The request goes from the Charging Station to the CSMS. It sends the DER
+// controls that GetDERControl asked for.
+//
 // ReportDERControlRequest (section 1.64.1): "Reports DER controls requested by
 // a GetDERControlRequest message. The report may consist of more than one
 // message."

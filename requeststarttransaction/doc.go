@@ -2,6 +2,9 @@
 // RequestStartTransaction message (Part 2, Messages, section 1.66):
 // RequestStartTransactionRequest and RequestStartTransactionResponse.
 //
+// The request goes from the CSMS to the Charging Station. It asks the station
+// to start a transaction.
+//
 // RequestStartTransactionRequest (section 1.66.1): "This contains the field
 // definitions of the RequestStartTransactionRequest PDU sent to Charging
 // Station by CSMS."

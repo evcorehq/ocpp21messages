@@ -2,6 +2,9 @@
 // (Part 2, Messages, section 1.30): GetDisplayMessagesRequest and
 // GetDisplayMessagesResponse.
 //
+// The request goes from the CSMS to the Charging Station. It asks for the
+// messages that the station can display.
+//
 // # Messages
 //
 // Build the request with [NewRequest] and [RequestFields], and the response

@@ -1,6 +1,9 @@
 // Package clearcache implements the OCPP 2.1 ClearCache message (Part 2,
 // Messages, section 1.10): ClearCacheRequest and ClearCacheResponse.
 //
+// The request goes from the CSMS to the Charging Station. It empties the
+// Authorization Cache.
+//
 // ClearCacheRequest (section 1.10.1): "This contains the field definition of
 // the ClearCacheRequest PDU sent by the CSMS to the Charging Station. No fields
 // are defined."

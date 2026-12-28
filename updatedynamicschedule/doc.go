@@ -2,6 +2,9 @@
 // message (Part 2, Messages, section 1.88): UpdateDynamicScheduleRequest and
 // UpdateDynamicScheduleResponse.
 //
+// The request goes from the CSMS to the Charging Station. It gives new values
+// for a dynamic charging schedule.
+//
 // UpdateDynamicScheduleRequest (section 1.88.1): "(2.1) This message is used to
 // update a setpoint or limit in a dynamic charging profile. Id of dynamic
 // charging profile to update."

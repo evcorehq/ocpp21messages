@@ -1,6 +1,9 @@
 // Package reset implements the OCPP 2.1 Reset message (Part 2, Messages,
 // section 1.70): ResetRequest and ResetResponse.
 //
+// The request goes from the CSMS to the Charging Station. It restarts the
+// station or one EVSE.
+//
 // ResetRequest (section 1.70.1): "This contains the field definition of the
 // ResetRequest PDU sent by the CSMS to the Charging Station."
 //

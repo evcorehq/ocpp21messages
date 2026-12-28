@@ -2,6 +2,9 @@
 // ClosePeriodicEventStream message (Part 2, Messages, section 1.17):
 // ClosePeriodicEventStreamRequest and ClosePeriodicEventStreamResponse.
 //
+// The request goes from the Charging Station to the CSMS. It closes a periodic
+// event stream.
+//
 // # Messages
 //
 // Build the request with [NewRequest] and [RequestFields], and the response

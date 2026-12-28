@@ -1,6 +1,9 @@
 // Package triggermessage implements the OCPP 2.1 TriggerMessage message (Part
 // 2, Messages, section 1.85): TriggerMessageRequest and TriggerMessageResponse.
 //
+// The request goes from the CSMS to the Charging Station. It asks the station
+// to send a message now.
+//
 // TriggerMessageRequest (section 1.85.1): "This contains the field definition
 // of the TriggerMessageRequest PDU sent by the CSMS to the Charging Station."
 //

@@ -1,6 +1,9 @@
 // Package getbasereport implements the OCPP 2.1 GetBaseReport message (Part 2,
 // Messages, section 1.24): GetBaseReportRequest and GetBaseReportResponse.
 //
+// The request goes from the CSMS to the Charging Station. It asks for a
+// predefined report of the device model.
+//
 // GetBaseReportRequest (section 1.24.1): "This contains the field definition of
 // the GetBaseReportRequest PDU sent by the CSMS to the Charging Station."
 //

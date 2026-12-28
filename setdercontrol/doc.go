@@ -1,6 +1,9 @@
 // Package setdercontrol implements the OCPP 2.1 SetDERControl message (Part 2,
 // Messages, section 1.75): SetDERControlRequest and SetDERControlResponse.
 //
+// The request goes from the CSMS to the Charging Station. It sets a DER
+// control.
+//
 // # Messages
 //
 // Build the request with [NewRequest] and [RequestFields], and the response

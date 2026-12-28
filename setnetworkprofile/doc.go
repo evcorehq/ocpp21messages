@@ -2,6 +2,9 @@
 // (Part 2, Messages, section 1.79): SetNetworkProfileRequest and
 // SetNetworkProfileResponse.
 //
+// The request goes from the CSMS to the Charging Station. It stores a network
+// connection profile.
+//
 // SetNetworkProfileRequest (section 1.79.1): "With this message the CSMS gains
 // the ability to configure the connection data (e.g. CSMS URL, OCPP version,
 // APN, etc) on a Charging Station."

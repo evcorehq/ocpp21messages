@@ -2,6 +2,9 @@
 // message (Part 2, Messages, section 1.45): NotifyChargingLimitRequest and
 // NotifyChargingLimitResponse.
 //
+// The request goes from the Charging Station to the CSMS. It reports a
+// charging limit set by an external system.
+//
 // NotifyChargingLimitRequest (section 1.45.1): "The message
 // NotifyChargingLimitRequest can be used to communicate a charging limit, set
 // by an external system on the Charging Station (Not installed by the CSO via

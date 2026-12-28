@@ -2,6 +2,9 @@
 // message (Part 2, Messages, section 1.91): VatNumberValidationRequest and
 // VatNumberValidationResponse.
 //
+// The request goes from the Charging Station to the CSMS. It asks whether a
+// VAT number is valid.
+//
 // # Messages
 //
 // Build the request with [NewRequest] and [RequestFields], and the response

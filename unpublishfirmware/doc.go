@@ -2,6 +2,9 @@
 // (Part 2, Messages, section 1.87): UnpublishFirmwareRequest and
 // UnpublishFirmwareResponse.
 //
+// The request goes from the CSMS to the Local Controller. It stops the offer
+// of a published firmware file.
+//
 // UnpublishFirmwareRequest (section 1.87.1): "This contains the field
 // definition of the UnpublishFirmwareRequest PDU sent by the CSMS to the
 // Charging Station."

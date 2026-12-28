@@ -1,6 +1,9 @@
 // Package authorize implements the OCPP 2.1 Authorize message (Part 2,
 // Messages, section 1.3): AuthorizeRequest and AuthorizeResponse.
 //
+// The request goes from the Charging Station to the CSMS. It asks whether an
+// identifier may charge.
+//
 // AuthorizeRequest (section 1.3.1): "This contains the field definition of the
 // AuthorizeRequest PDU sent by the Charging Station to the CSMS."
 //

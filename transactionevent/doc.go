@@ -2,6 +2,9 @@
 // (Part 2, Messages, section 1.84): TransactionEventRequest and
 // TransactionEventResponse.
 //
+// The request goes from the Charging Station to the CSMS. It reports the
+// start, an update or the end of a transaction.
+//
 // TransactionEventRequest (section 1.84.1): "This section contains the field
 // definition of the TransactionEventRequest PDU sent by the Charging Station to
 // the CSMS. For each of the eventTypes; Started, Updated and Ended, the

@@ -2,6 +2,9 @@
 // message (Part 2, Messages, section 1.32): GetLocalListVersionRequest and
 // GetLocalListVersionResponse.
 //
+// The request goes from the CSMS to the Charging Station. It asks for the
+// version of the Local Authorization List.
+//
 // GetLocalListVersionRequest (section 1.32.1): "This contains the field
 // definition of the GetLocalListVersionRequest PDU sent by the CSMS to the
 // Charging Station. No fields are defined."

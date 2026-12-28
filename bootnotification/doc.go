@@ -2,6 +2,9 @@
 // (Part 2, Messages, section 1.5): BootNotificationRequest and
 // BootNotificationResponse.
 //
+// The request goes from the Charging Station to the CSMS. It announces the
+// station after a start, and asks to be accepted.
+//
 // BootNotificationRequest (section 1.5.1): "This contains the field definition
 // of the BootNotificationRequest PDU sent by the Charging Station to the CSMS."
 //

@@ -2,6 +2,9 @@
 // NotifyAllowedEnergyTransfer message (Part 2, Messages, section 1.44):
 // NotifyAllowedEnergyTransferRequest and NotifyAllowedEnergyTransferResponse.
 //
+// The request goes from the CSMS to the Charging Station. It updates the
+// energy transfer modes that the vehicle may use.
+//
 // NotifyAllowedEnergyTransferRequest (section 1.44.1): "(2.1) Message sent by
 // CSMS to update the list of authorized energy services, e.g. to allow
 // bidirectional charging for a charging session that is already in progress.

@@ -2,6 +2,9 @@
 // (Part 2, Messages, section 1.48): NotifyDERStartStopRequest and
 // NotifyDERStartStopResponse.
 //
+// The request goes from the Charging Station to the CSMS. It reports that a
+// DER control starts or stops.
+//
 // NotifyDERStartStopResponse (section 1.48.2): "This message has no fields."
 //
 // # Messages

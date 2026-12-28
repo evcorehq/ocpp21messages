@@ -1,6 +1,9 @@
 // Package batteryswap implements the OCPP 2.1 BatterySwap message (Part 2,
 // Messages, section 1.4): BatterySwapRequest and BatterySwapResponse.
 //
+// The request goes from the Charging Station to the CSMS. It reports the
+// batteries that go in and out of a battery swap station.
+//
 // BatterySwapRequest (section 1.4.1): "(2.1) Message sent by Charging Station
 // when a battery is swapped in or out of a battery swap station."
 //

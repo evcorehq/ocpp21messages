@@ -1,6 +1,9 @@
 // Package costupdated implements the OCPP 2.1 CostUpdated message (Part 2,
 // Messages, section 1.18): CostUpdatedRequest and CostUpdatedResponse.
 //
+// The request goes from the CSMS to the Charging Station. It gives the running
+// cost of a transaction.
+//
 // CostUpdatedRequest (section 1.18.1): "This contains the field definition of
 // the CostUpdatedRequest PDU sent by the CSMS to the Charging Station. With
 // this request the CSMS can send the current cost of a transaction to a

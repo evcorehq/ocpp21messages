@@ -2,6 +2,9 @@
 // message (Part 2, Messages, section 1.28): GetCompositeScheduleRequest and
 // GetCompositeScheduleResponse.
 //
+// The request goes from the CSMS to the Charging Station. It asks for the
+// schedule that results from all charging profiles.
+//
 // GetCompositeScheduleRequest (section 1.28.1): "This contains the field
 // definition of the GetCompositeScheduleRequest PDU sent by the CSMS to the
 // Charging Station."

@@ -2,6 +2,9 @@
 // PullDynamicScheduleUpdate message (Part 2, Messages, section 1.62):
 // PullDynamicScheduleUpdateRequest and PullDynamicScheduleUpdateResponse.
 //
+// The request goes from the Charging Station to the CSMS. It asks for new
+// values of a dynamic charging schedule.
+//
 // PullDynamicScheduleUpdateRequest (section 1.62.1): "(2.1) This message is
 // sent by a Charging Station to request an update of setpoints and/or limits of
 // the charging profile with given chargingProfileId."

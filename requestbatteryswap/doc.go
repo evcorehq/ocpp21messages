@@ -2,6 +2,9 @@
 // (Part 2, Messages, section 1.65): RequestBatterySwapRequest and
 // RequestBatterySwapResponse.
 //
+// The request goes from the CSMS to the Charging Station. It starts a battery
+// swap for an identifier.
+//
 // # Messages
 //
 // Build the request with [NewRequest] and [RequestFields], and the response

@@ -2,6 +2,9 @@
 // message (Part 2, Messages, section 1.50): NotifyEVChargingNeedsRequest and
 // NotifyEVChargingNeedsResponse.
 //
+// The request goes from the Charging Station to the CSMS. It passes on the
+// energy that the vehicle needs.
+//
 // NotifyEVChargingNeedsRequest (section 1.50.1): "The Charging Station uses
 // this message to communicate the charging needs as calculated by the EV to the
 // CSMS."

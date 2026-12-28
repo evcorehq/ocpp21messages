@@ -2,6 +2,9 @@
 // (Part 2, Messages, section 1.74): SetDefaultTariffRequest and
 // SetDefaultTariffResponse.
 //
+// The request goes from the CSMS to the Charging Station. It sets the default
+// tariff of an EVSE.
+//
 // # Messages
 //
 // Build the request with [NewRequest] and [RequestFields], and the response

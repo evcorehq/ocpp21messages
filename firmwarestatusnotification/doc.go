@@ -2,6 +2,9 @@
 // FirmwareStatusNotification message (Part 2, Messages, section 1.22):
 // FirmwareStatusNotificationRequest and FirmwareStatusNotificationResponse.
 //
+// The request goes from the Charging Station to the CSMS. It reports the
+// progress of a firmware update.
+//
 // FirmwareStatusNotificationRequest (section 1.22.1): "This contains the field
 // definition of the FirmwareStatusNotificationRequest PDU sent by the Charging
 // Station to the CSMS."

@@ -2,6 +2,9 @@
 // message (Part 2, Messages, section 1.23): Get15118EVCertificateRequest and
 // Get15118EVCertificateResponse.
 //
+// The request goes from the Charging Station to the CSMS. It asks for an ISO
+// 15118 contract certificate for the vehicle.
+//
 // Get15118EVCertificateRequest (section 1.23.1): "This message is sent by the
 // Charging Station to the CSMS if an ISO 15118 vehicle selects the service
 // Certificate installation. NOTE: This message is based on

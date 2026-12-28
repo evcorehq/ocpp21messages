@@ -1,6 +1,9 @@
 // Package getdercontrol implements the OCPP 2.1 GetDERControl message (Part 2,
 // Messages, section 1.29): GetDERControlRequest and GetDERControlResponse.
 //
+// The request goes from the CSMS to the Charging Station. It asks for the DER
+// controls that the station holds.
+//
 // # Messages
 //
 // Build the request with [NewRequest] and [RequestFields], and the response

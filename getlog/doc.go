@@ -1,6 +1,9 @@
 // Package getlog implements the OCPP 2.1 GetLog message (Part 2, Messages,
 // section 1.33): GetLogRequest and GetLogResponse.
 //
+// The request goes from the CSMS to the Charging Station. It asks the station
+// to upload a log file.
+//
 // GetLogRequest (section 1.33.1): "This contains the field definition of the
 // GetLogRequest PDU sent by the CSMS to the Charging Station."
 //

@@ -3,6 +3,9 @@
 // message of messageType SEND: it has no response, so the package has a Request
 // and no Response.
 //
+// The message goes from the Charging Station to the CSMS. It sends the values
+// of a periodic event stream, and gets no response.
+//
 // # Messages
 //
 // Build the message with [NewRequest] and [RequestFields]. Each message is an

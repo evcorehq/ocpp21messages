@@ -1,6 +1,9 @@
 // Package updatefirmware implements the OCPP 2.1 UpdateFirmware message (Part
 // 2, Messages, section 1.89): UpdateFirmwareRequest and UpdateFirmwareResponse.
 //
+// The request goes from the CSMS to the Charging Station. It asks the station
+// to download and install firmware.
+//
 // UpdateFirmwareRequest (section 1.89.1): "This contains the field definition
 // of the UpdateFirmwareRequest PDU sent by the CSMS to the Charging Station."
 //

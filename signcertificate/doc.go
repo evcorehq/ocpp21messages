@@ -2,6 +2,9 @@
 // 2, Messages, section 1.82): SignCertificateRequest and
 // SignCertificateResponse.
 //
+// The request goes from the Charging Station to the CSMS. It asks for a
+// signature on a certificate signing request.
+//
 // SignCertificateRequest (section 1.82.1): "Sent by the Charging Station to the
 // CSMS to request that the Certificate Authority signs the public key into a
 // certificate."
