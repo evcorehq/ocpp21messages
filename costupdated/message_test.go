@@ -155,3 +155,14 @@ func TestNewResponse_Copies(t *testing.T) {
 
 	requireResponse(t, message, responseAllFields())
 }
+
+// Part 2, Generic, section 2.1.4: at most six decimal places.
+func TestNewRequest_DecimalPlaces(t *testing.T) {
+	t.Parallel()
+
+	fields := requestRequiredFields()
+	fields.TotalCost = testutil.LongDecimal()
+
+	_, err := costupdated.NewRequest(fields)
+	testutil.RequireFieldError(t, err, "totalCost", types.ErrInvalidValue)
+}
