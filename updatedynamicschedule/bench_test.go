@@ -15,7 +15,7 @@ import (
 func BenchmarkNew(b *testing.B) {
 	b.Run("Request", testutil.BenchOf(
 		sample.UpdateDynamicScheduleRequest,
-		testutil.NoError(updatedynamicschedule.NewRequest),
+		updatedynamicschedule.NewRequest,
 	))
 
 	b.Run("Response", testutil.BenchOf(

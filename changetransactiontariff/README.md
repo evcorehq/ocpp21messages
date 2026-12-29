@@ -63,13 +63,18 @@ if err != nil {
     return
 }
 
-request := changetransactiontariff.NewRequest(
+request, err := changetransactiontariff.NewRequest(
     changetransactiontariff.RequestFields{
         TransactionId: transactionId,
         Tariff:        tariff,
         CustomData:    nil,
     },
 )
+if err != nil {
+    fmt.Println(err)
+
+    return
+}
 
 fmt.Println("transactionId:", request.TransactionId())
 fmt.Println("tariff:", request.Tariff())

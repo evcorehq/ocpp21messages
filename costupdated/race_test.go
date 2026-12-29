@@ -20,7 +20,7 @@ func TestRace_CostUpdated(t *testing.T) {
 	tests := map[string]func(*testing.T){
 		"Request": testutil.RaceOf(
 			sample.CostUpdatedRequest,
-			testutil.NoError(costupdated.NewRequest),
+			costupdated.NewRequest,
 		),
 		"Response": testutil.RaceOf(
 			sample.CostUpdatedResponse,

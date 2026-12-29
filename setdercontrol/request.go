@@ -102,6 +102,11 @@ type Request struct {
 //     DERCurveType{}, which breaks the rules of its type.
 //   - fixedVar: a value built by [types.NewFixedVarType], not the zero value
 //     FixedVarType{}, which breaks the rules of its type.
+//   - Every decimal of the message, also inside a class: at most six decimal
+//     places. The message goes towards the Charging Station, and Part 2,
+//     Generic, section 2.1.4 says: "The decimal sent towards the Charging
+//     Station SHALL NOT have more than six decimal places." The Field is the
+//     path of the decimal.
 //
 // Each field type checks its own rules in its constructor in ocpp21types;
 // NewRequest does not check them again.
@@ -125,6 +130,7 @@ func NewRequest(fields RequestFields) (Request, error) {
 			fields.FixedVar,
 			types.NewFixedVarType,
 		),
+		check.Decimals(fields),
 	)
 	if err != nil {
 		return Request{}, err

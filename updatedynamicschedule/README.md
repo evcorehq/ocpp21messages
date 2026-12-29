@@ -62,13 +62,18 @@ if err != nil {
     return
 }
 
-request := updatedynamicschedule.NewRequest(
+request, err := updatedynamicschedule.NewRequest(
     updatedynamicschedule.RequestFields{
         ChargingProfileId: chargingProfileId,
         ScheduleUpdate:    chargingScheduleUpdate,
         CustomData:        nil,
     },
 )
+if err != nil {
+    fmt.Println(err)
+
+    return
+}
 
 fmt.Println("chargingProfileId:", request.ChargingProfileId())
 fmt.Println("scheduleUpdate:", request.ScheduleUpdate())

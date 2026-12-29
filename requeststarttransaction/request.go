@@ -88,6 +88,11 @@ type Request struct {
 //     Another purpose gives the Field
 //     "chargingProfile.chargingProfilePurpose" and wraps
 //     [types.ErrInvalidValue].
+//   - Every decimal of the message, also inside a class: at most six decimal
+//     places. The message goes towards the Charging Station, and Part 2,
+//     Generic, section 2.1.4 says: "The decimal sent towards the Charging
+//     Station SHALL NOT have more than six decimal places." The Field is the
+//     path of the decimal.
 //
 // Each field type checks its own rules in its constructor in ocpp21types;
 // NewRequest does not check them again.
@@ -108,6 +113,7 @@ func NewRequest(fields RequestFields) (Request, error) {
 			types.NewChargingProfileType,
 		),
 		checkPurpose(fields.ChargingProfile),
+		check.Decimals(fields),
 	)
 	if err != nil {
 		return Request{}, err

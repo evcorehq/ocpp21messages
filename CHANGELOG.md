@@ -17,6 +17,20 @@ section and links the pull request.
 
 ## [Unreleased]
 
+### ⚠ BREAKING CHANGES
+
+- `NewRequest` of `changetransactiontariff`, `costupdated` and
+  `updatedynamicschedule` returns an error too, because it checks a rule now.
+
+### Features
+
+- The messages that go towards the Charging Station refuse a decimal with more
+  than six decimal places (Part 2, Generic, section 2.1.4): the responses of
+  `authorize`, `pulldynamicscheduleupdate` and `transactionevent`, and the
+  requests of `changetransactiontariff`, `costupdated`,
+  `requeststarttransaction`, `setchargingprofile`, `setdefaulttariff`,
+  `setdercontrol`, `setvariablemonitoring` and `updatedynamicschedule`.
+
 ### Build System
 
 - `scripts/release.sh` stops when the Full tests workflow did not pass for the
