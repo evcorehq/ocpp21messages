@@ -17,6 +17,14 @@ section and links the pull request.
 
 ## [Unreleased]
 
+### Build System
+
+- `make test-fuzz` fails when a package does not compile. Before, it left out the
+  fuzz targets of that package and passed.
+  ([#31](https://github.com/evcorehq/ocpp21messages/pull/31))
+- CI also shows the compile errors of `go vet` at their line in the pull request.
+  ([#31](https://github.com/evcorehq/ocpp21messages/pull/31))
+
 ## [1.2.0] - 2026-12-29
 
 ### ⚠ BREAKING CHANGES
