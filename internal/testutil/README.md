@@ -96,6 +96,7 @@ reader of pkg.go.dev cannot import it.
 | [`LimitMaxDischargeGetType`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/testutil#LimitMaxDischargeGetType) | LimitMaxDischargeGetType returns a valid LimitMaxDischargeGetType with its required fields. |
 | [`LimitMaxDischargeType`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/testutil#LimitMaxDischargeType) | LimitMaxDischargeType returns a valid LimitMaxDischargeType with its required fields. |
 | [`LogParametersType`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/testutil#LogParametersType) | LogParametersType returns a valid LogParametersType with its required fields. |
+| [`LongDecimal`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/testutil#LongDecimal) | LongDecimal returns a Decimal with seven decimal places, one more than a message sent towards the Charging Station allows. |
 | [`MessageContentType`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/testutil#MessageContentType) | MessageContentType returns a valid MessageContentType with its required fields. |
 | [`MessageInfoType`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/testutil#MessageInfoType) | MessageInfoType returns a valid MessageInfoType with its required fields. |
 | [`MeterValueType`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/testutil#MeterValueType) | MeterValueType returns a valid MeterValueType with its required fields. |

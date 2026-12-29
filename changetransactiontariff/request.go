@@ -1,6 +1,9 @@
 package changetransactiontariff
 
 import (
+	"errors"
+
+	"github.com/evcorehq/ocpp21messages/internal/check"
 	"github.com/evcorehq/ocpp21messages/internal/clone"
 	types "github.com/evcorehq/ocpp21types"
 )
@@ -36,15 +39,30 @@ type Request struct {
 }
 
 // NewRequest returns the ChangeTransactionTariffRequest message with the given
-// fields. Section 1.9.1 states no rule beyond the rules of the field types,
-// which their constructors in ocpp21types check, so NewRequest cannot fail and
-// returns no error.
-func NewRequest(fields RequestFields) Request {
+// fields. It returns an error that joins one [*types.ValidationError] for each
+// rule that fails (see [types.ValidationErrors]), and then the zero Request.
+// Each Field is the path of the field in the message. The rules:
+//   - Every decimal of the message, also inside a class: at most six decimal
+//     places. The message goes towards the Charging Station, and Part 2,
+//     Generic, section 2.1.4 says: "The decimal sent towards the Charging
+//     Station SHALL NOT have more than six decimal places." The Field is the
+//     path of the decimal.
+//
+// Each field type checks its own rules in its constructor in ocpp21types;
+// NewRequest does not check them again.
+func NewRequest(fields RequestFields) (Request, error) {
+	err := errors.Join(
+		check.Decimals(fields),
+	)
+	if err != nil {
+		return Request{}, err
+	}
+
 	return Request{
 		transactionId: fields.TransactionId,
 		tariff:        fields.Tariff,
 		customData:    clone.Pointer(fields.CustomData),
-	}
+	}, nil
 }
 
 // TransactionId returns transactionId (section 1.9.1): "Transaction id for new

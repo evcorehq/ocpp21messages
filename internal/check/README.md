@@ -19,6 +19,7 @@ It is internal, so it is not part of the public API.
 | --- | --- |
 | [`Class`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/check#Class) | Class checks a class field of a message. |
 | [`ClassItems`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/check#ClassItems) | ClassItems checks each item of a list field of a message with Class. |
+| [`Decimals`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/check#Decimals) | Decimals checks every decimal of a message that is sent towards the Charging Station. |
 | [`Empty`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/check#Empty) | Empty returns a \*types.ValidationError that wraps types.ErrEmptyValue for a required field of a message that holds no value. |
 | [`EnumItems`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/check#EnumItems) | EnumItems checks each item of a list field of enumerations with OptionalEnum. |
 | [`InField`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/check#InField) | InField adds field to the front of the Field path of every \*types.ValidationError in err, and returns err. |

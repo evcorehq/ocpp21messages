@@ -58,7 +58,8 @@ func TestNewRequest_AllFields(t *testing.T) {
 	t.Parallel()
 
 	fields := requestAllFields()
-	message := costupdated.NewRequest(fields)
+	message, err := costupdated.NewRequest(fields)
+	testutil.RequireNoError(t, err)
 
 	requireRequest(t, message, fields)
 }
@@ -67,7 +68,8 @@ func TestNewRequest_RequiredFields(t *testing.T) {
 	t.Parallel()
 
 	fields := requestRequiredFields()
-	message := costupdated.NewRequest(fields)
+	message, err := costupdated.NewRequest(fields)
+	testutil.RequireNoError(t, err)
 
 	requireRequest(t, message, fields)
 }
@@ -76,7 +78,8 @@ func TestNewRequest_Copies(t *testing.T) {
 	t.Parallel()
 
 	fields := requestAllFields()
-	message := costupdated.NewRequest(fields)
+	message, err := costupdated.NewRequest(fields)
+	testutil.RequireNoError(t, err)
 
 	// Change the fields after the build.
 	*fields.CustomData = types.CustomDataType{}
