@@ -59,6 +59,11 @@ type Response struct {
 // Response. Each Field is the path of the field in the message. The rules:
 //   - status: required, and a value of [types.ChargingProfileStatusEnumType]
 //     (section 3.16). The empty string wraps [types.ErrEmptyValue].
+//   - Every decimal of the message, also inside a class: at most six decimal
+//     places. The message goes towards the Charging Station, and Part 2,
+//     Generic, section 2.1.4 says: "The decimal sent towards the Charging
+//     Station SHALL NOT have more than six decimal places." The Field is the
+//     path of the decimal.
 //
 // Each field type checks its own rules in its constructor in ocpp21types;
 // NewResponse does not check them again.
@@ -72,6 +77,7 @@ func NewResponse(fields ResponseFields) (Response, error) {
 			responseSection,
 			"Enumerations 3.16",
 		),
+		check.Decimals(fields),
 	)
 	if err != nil {
 		return Response{}, err

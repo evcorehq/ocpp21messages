@@ -63,7 +63,8 @@ func TestNewRequest_AllFields(t *testing.T) {
 	t.Parallel()
 
 	fields := requestAllFields()
-	message := changetransactiontariff.NewRequest(fields)
+	message, err := changetransactiontariff.NewRequest(fields)
+	testutil.RequireNoError(t, err)
 
 	requireRequest(t, message, fields)
 }
@@ -72,7 +73,8 @@ func TestNewRequest_RequiredFields(t *testing.T) {
 	t.Parallel()
 
 	fields := requestRequiredFields()
-	message := changetransactiontariff.NewRequest(fields)
+	message, err := changetransactiontariff.NewRequest(fields)
+	testutil.RequireNoError(t, err)
 
 	requireRequest(t, message, fields)
 }
@@ -81,7 +83,8 @@ func TestNewRequest_Copies(t *testing.T) {
 	t.Parallel()
 
 	fields := requestAllFields()
-	message := changetransactiontariff.NewRequest(fields)
+	message, err := changetransactiontariff.NewRequest(fields)
+	testutil.RequireNoError(t, err)
 
 	// Change the fields after the build.
 	*fields.CustomData = types.CustomDataType{}
@@ -218,4 +221,31 @@ func TestNewResponse_Errors(t *testing.T) {
 			)
 		})
 	}
+}
+
+// Part 2, Generic, section 2.1.4: at most six decimal places.
+//
+//nolint:exhaustruct_v5 // The other fields are absent.
+func TestNewRequest_DecimalPlaces(t *testing.T) {
+	t.Parallel()
+
+	price, err := types.NewPriceType(types.PriceTypeFields{
+		ExclTax: new(testutil.LongDecimal()),
+	})
+	testutil.RequireNoError(t, err)
+
+	tariff, err := types.NewTariffType(types.TariffTypeFields{
+		TariffId: testutil.String60(),
+		Currency: testutil.String3(),
+		MinCost:  &price,
+	})
+	testutil.RequireNoError(t, err)
+
+	fields := requestRequiredFields()
+	fields.Tariff = tariff
+
+	_, err = changetransactiontariff.NewRequest(fields)
+	testutil.RequireFieldError(
+		t, err, "tariff.minCost.exclTax", types.ErrInvalidValue,
+	)
 }

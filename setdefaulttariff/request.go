@@ -56,6 +56,11 @@ type Request struct {
 // that fails (see [types.ValidationErrors]), and then the zero Request. Each
 // Field is the path of the field in the message. The rules:
 //   - evseId: integer, 0 <= val.
+//   - Every decimal of the message, also inside a class: at most six decimal
+//     places. The message goes towards the Charging Station, and Part 2,
+//     Generic, section 2.1.4 says: "The decimal sent towards the Charging
+//     Station SHALL NOT have more than six decimal places." The Field is the
+//     path of the decimal.
 //
 // Each field type checks its own rules in its constructor in ocpp21types;
 // NewRequest does not check them again.
@@ -70,6 +75,7 @@ func NewRequest(fields RequestFields) (Request, error) {
 			requestEvseIdMin,
 			math.MaxInt32,
 		),
+		check.Decimals(fields),
 	)
 	if err != nil {
 		return Request{}, err

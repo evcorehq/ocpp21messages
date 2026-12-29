@@ -20,7 +20,7 @@ func TestRace_UpdateDynamicSchedule(t *testing.T) {
 	tests := map[string]func(*testing.T){
 		"Request": testutil.RaceOf(
 			sample.UpdateDynamicScheduleRequest,
-			testutil.NoError(updatedynamicschedule.NewRequest),
+			updatedynamicschedule.NewRequest,
 		),
 		"Response": testutil.RaceOf(
 			sample.UpdateDynamicScheduleResponse,

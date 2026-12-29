@@ -21,7 +21,7 @@ func TestRace_ChangeTransactionTariff(t *testing.T) {
 	tests := map[string]func(*testing.T){
 		"Request": testutil.RaceOf(
 			sample.ChangeTransactionTariffRequest,
-			testutil.NoError(changetransactiontariff.NewRequest),
+			changetransactiontariff.NewRequest,
 		),
 		"Response": testutil.RaceOf(
 			sample.ChangeTransactionTariffResponse,

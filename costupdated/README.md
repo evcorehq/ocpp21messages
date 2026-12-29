@@ -43,11 +43,16 @@ if err != nil {
     return
 }
 
-request := costupdated.NewRequest(costupdated.RequestFields{
+request, err := costupdated.NewRequest(costupdated.RequestFields{
     TotalCost:     totalCost,
     TransactionId: transactionId,
     CustomData:    nil,
 })
+if err != nil {
+    fmt.Println(err)
+
+    return
+}
 
 fmt.Println("totalCost:", request.TotalCost())
 fmt.Println("transactionId:", request.TransactionId())

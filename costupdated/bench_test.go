@@ -15,7 +15,7 @@ import (
 func BenchmarkNew(b *testing.B) {
 	b.Run("Request", testutil.BenchOf(
 		sample.CostUpdatedRequest,
-		testutil.NoError(costupdated.NewRequest),
+		costupdated.NewRequest,
 	))
 
 	b.Run("Response", testutil.BenchOf(

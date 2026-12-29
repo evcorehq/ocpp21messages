@@ -17,6 +17,29 @@ section and links the pull request.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-29
+
+### ⚠ BREAKING CHANGES
+
+This release breaks the v1.1.0 API. The module path stays
+`github.com/evcorehq/ocpp21messages`, without a `/v2` suffix, so the version is a
+v1 minor release.
+
+- `NewRequest` of `changetransactiontariff`, `costupdated` and
+  `updatedynamicschedule` returns an error too, because it checks a rule now.
+  Migrate: handle the error
+  ([#30](https://github.com/evcorehq/ocpp21messages/pull/30)).
+
+### Features
+
+- The messages that go towards the Charging Station refuse a decimal with more
+  than six decimal places (Part 2, Generic, section 2.1.4): the responses of
+  `authorize`, `pulldynamicscheduleupdate` and `transactionevent`, and the
+  requests of `changetransactiontariff`, `costupdated`,
+  `requeststarttransaction`, `setchargingprofile`, `setdefaulttariff`,
+  `setdercontrol`, `setvariablemonitoring` and `updatedynamicschedule`
+  ([#30](https://github.com/evcorehq/ocpp21messages/pull/30)).
+
 ### Build System
 
 - `scripts/release.sh` stops when the Full tests workflow did not pass for the
@@ -162,7 +185,8 @@ constructor.
   `internal/testutil/sample`
   ([#12](https://github.com/evcorehq/ocpp21messages/pull/12)).
 
-[Unreleased]: https://github.com/evcorehq/ocpp21messages/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/evcorehq/ocpp21messages/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/evcorehq/ocpp21messages/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/evcorehq/ocpp21messages/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/evcorehq/ocpp21messages/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/evcorehq/ocpp21messages/releases/tag/v1.0.0

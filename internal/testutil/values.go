@@ -11,6 +11,9 @@ const (
 	sampleIdentifier = "id1"
 	// sampleDecimal is the value of each decimal field.
 	sampleDecimal = "1"
+	// longDecimal has seven decimal places, one more than a message sent
+	// towards the Charging Station allows.
+	longDecimal = "1.1234567"
 	// sampleDateTime is the value of each dateTime field.
 	sampleDateTime = "2026-01-02T03:04:05Z"
 )
@@ -33,6 +36,12 @@ func Integer(value int) types.Integer {
 // Decimal returns a valid Decimal.
 func Decimal() types.Decimal {
 	return must(types.NewDecimal(sampleDecimal))
+}
+
+// LongDecimal returns a Decimal with seven decimal places, one more than a
+// message sent towards the Charging Station allows.
+func LongDecimal() types.Decimal {
+	return must(types.NewDecimal(longDecimal))
 }
 
 // DateTime returns a valid DateTime.
