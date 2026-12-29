@@ -17,6 +17,11 @@ section and links the pull request.
 
 ## [Unreleased]
 
+### Build System
+
+- `make test-fuzz` fails when a package does not compile. Before, it left out the
+  fuzz targets of that package and passed.
+
 ## [1.2.0] - 2026-12-29
 
 ### ⚠ BREAKING CHANGES
