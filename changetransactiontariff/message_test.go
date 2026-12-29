@@ -222,3 +222,30 @@ func TestNewResponse_Errors(t *testing.T) {
 		})
 	}
 }
+
+// Part 2, Generic, section 2.1.4: at most six decimal places.
+//
+//nolint:exhaustruct_v5 // The other fields are absent.
+func TestNewRequest_DecimalPlaces(t *testing.T) {
+	t.Parallel()
+
+	price, err := types.NewPriceType(types.PriceTypeFields{
+		ExclTax: new(testutil.LongDecimal()),
+	})
+	testutil.RequireNoError(t, err)
+
+	tariff, err := types.NewTariffType(types.TariffTypeFields{
+		TariffId: testutil.String60(),
+		Currency: testutil.String3(),
+		MinCost:  &price,
+	})
+	testutil.RequireNoError(t, err)
+
+	fields := requestRequiredFields()
+	fields.Tariff = tariff
+
+	_, err = changetransactiontariff.NewRequest(fields)
+	testutil.RequireFieldError(
+		t, err, "tariff.minCost.exclTax", types.ErrInvalidValue,
+	)
+}
