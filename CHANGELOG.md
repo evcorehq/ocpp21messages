@@ -21,8 +21,14 @@ section and links the pull request.
 
 ### ⚠ BREAKING CHANGES
 
+This release breaks the v1.1.0 API. The module path stays
+`github.com/evcorehq/ocpp21messages`, without a `/v2` suffix, so the version is a
+v1 minor release.
+
 - `NewRequest` of `changetransactiontariff`, `costupdated` and
   `updatedynamicschedule` returns an error too, because it checks a rule now.
+  Migrate: handle the error
+  ([#30](https://github.com/evcorehq/ocpp21messages/pull/30)).
 
 ### Features
 
@@ -31,7 +37,8 @@ section and links the pull request.
   `authorize`, `pulldynamicscheduleupdate` and `transactionevent`, and the
   requests of `changetransactiontariff`, `costupdated`,
   `requeststarttransaction`, `setchargingprofile`, `setdefaulttariff`,
-  `setdercontrol`, `setvariablemonitoring` and `updatedynamicschedule`.
+  `setdercontrol`, `setvariablemonitoring` and `updatedynamicschedule`
+  ([#30](https://github.com/evcorehq/ocpp21messages/pull/30)).
 
 ### Build System
 
