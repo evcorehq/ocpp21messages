@@ -142,11 +142,18 @@ func checkDecimal(path string, value types.Decimal, errs *[]error) {
 	))
 }
 
-// join returns the path of the field named goName inside path. The spec
-// name of a field is its Go name with a lower-case first letter.
+// join returns the path of the field named goName inside path. The spec name
+// of a field is its Go name with a lower-case first letter. A field for one
+// phase has an underscore in the spec, such as setpoint_L2 for SetpointL2.
 func join(path, goName string) string {
 	first, size := utf8.DecodeRuneInString(goName)
 	field := string(unicode.ToLower(first)) + goName[size:]
+
+	for _, phase := range []string{"L2", "L3"} {
+		if name, found := strings.CutSuffix(field, phase); found {
+			field = name + "_" + phase
+		}
+	}
 
 	if path == emptyText {
 		return field

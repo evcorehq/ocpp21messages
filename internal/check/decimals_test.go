@@ -4,6 +4,7 @@ package check_test
 
 import (
 	"encoding/json"
+	"slices"
 	"testing"
 
 	"github.com/evcorehq/ocpp21messages/internal/check"
@@ -71,6 +72,48 @@ func TestDecimals_SixPlaces(t *testing.T) {
 	}
 
 	testutil.RequireNoError(t, check.Decimals(fields))
+}
+
+// The path has the name of the spec, such as limit_L2 for LimitL2.
+func TestDecimals_PhaseField(t *testing.T) {
+	t.Parallel()
+
+	update, err := types.NewChargingScheduleUpdateType(
+		types.ChargingScheduleUpdateTypeFields{
+			Limit:              nil,
+			LimitL2:            new(decimal(t, sevenPlaces)),
+			LimitL3:            nil,
+			DischargeLimit:     nil,
+			DischargeLimitL2:   nil,
+			DischargeLimitL3:   nil,
+			Setpoint:           nil,
+			SetpointL2:         nil,
+			SetpointL3:         new(decimal(t, sevenPlaces)),
+			SetpointReactive:   nil,
+			SetpointReactiveL2: nil,
+			SetpointReactiveL3: nil,
+			CustomData:         nil,
+		},
+	)
+	testutil.RequireNoError(t, err)
+
+	err = check.Decimals(struct {
+		ScheduleUpdate types.ChargingScheduleUpdateType
+	}{ScheduleUpdate: update})
+
+	validationErrs := types.ValidationErrors(err)
+	fields := make([]string, len(validationErrs))
+
+	for i, validationErr := range validationErrs {
+		fields[i] = validationErr.Field
+	}
+
+	slices.Sort(fields)
+
+	want := []string{"scheduleUpdate.limit_L2", "scheduleUpdate.setpoint_L3"}
+	if !slices.Equal(fields, want) {
+		t.Errorf("fields = %q, want %q", fields, want)
+	}
 }
 
 func TestDecimals_Absent(t *testing.T) {

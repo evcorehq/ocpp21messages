@@ -20,7 +20,7 @@ holds nothing else:
 - The use cases and their requirements (for example B01.FR.01) describe
   behaviour. They belong to the application, not to a message field.
 - JSON encoding, schemas at run time and other transport rules (Part 4,
-  OCPP-J) belong to a future OCPP-J 2.1 library.
+  OCPP-J) belong to [`ocpp21j`](https://github.com/evcorehq/ocpp21j).
 - OCPP 1.6 and OCPP 2.0.1 belong to their own libraries. This module does
   not import them.
 
