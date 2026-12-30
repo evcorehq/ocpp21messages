@@ -17,6 +17,8 @@ section and links the pull request.
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-30
+
 ### Bug Fixes
 
 - `sendlocallist.NewRequest` refuses a Full update with an entry that has no
@@ -229,7 +231,8 @@ constructor.
   `internal/testutil/sample`
   ([#12](https://github.com/evcorehq/ocpp21messages/pull/12)).
 
-[Unreleased]: https://github.com/evcorehq/ocpp21messages/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/evcorehq/ocpp21messages/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/evcorehq/ocpp21messages/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/evcorehq/ocpp21messages/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/evcorehq/ocpp21messages/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/evcorehq/ocpp21messages/compare/v1.0.0...v1.1.0
