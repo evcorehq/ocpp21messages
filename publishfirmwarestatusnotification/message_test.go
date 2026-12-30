@@ -90,6 +90,18 @@ func TestNewRequest_RequiredFields(t *testing.T) {
 	requireRequest(t, message, fields)
 }
 
+// Section 1.61.1: location is "Required if status is Published."
+func TestNewRequest_PublishedWithLocation(t *testing.T) {
+	t.Parallel()
+
+	fields := requestAllFields()
+	fields.Status = types.PublishFirmwareStatusEnumTypePublished
+	message, err := publishfirmwarestatusnotification.NewRequest(fields)
+	testutil.RequireNoError(t, err)
+
+	requireRequest(t, message, fields)
+}
+
 func TestNewRequest_Copies(t *testing.T) {
 	t.Parallel()
 
@@ -110,6 +122,26 @@ func TestNewRequest_Copies(t *testing.T) {
 	*message.CustomData() = types.CustomDataType{}
 
 	requireRequest(t, message, requestAllFields())
+}
+
+// An absent list and an empty list are the same in a message.
+func TestNewRequest_PublishedWithoutLocation(t *testing.T) {
+	t.Parallel()
+
+	for _, location := range [][]types.String2000{nil, {}} {
+		fields := requestAllFields()
+		fields.Status = types.PublishFirmwareStatusEnumTypePublished
+		fields.Location = location
+
+		message, err := publishfirmwarestatusnotification.NewRequest(fields)
+		testutil.RequireFieldError(t, err, "location", types.ErrEmptyValue)
+		testutil.RequireEqual(
+			t,
+			"message",
+			message,
+			publishfirmwarestatusnotification.Request{},
+		)
+	}
 }
 
 func TestNewRequest_Errors(t *testing.T) {

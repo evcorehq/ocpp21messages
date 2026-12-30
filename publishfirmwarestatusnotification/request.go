@@ -23,6 +23,10 @@ const (
 	// requestStatusRule is the description of status in section 1.61.1.
 	requestStatusRule = "Required. This contains the progress status of the " +
 		"publishfirmware installation."
+	// requestLocationRule is the condition of location in section 1.61.1.
+	requestLocationRule = "Required if status is Published."
+	// noLocations is the length of an empty location list.
+	noLocations = 0
 )
 
 // RequestFields holds the fields of a PublishFirmwareStatusNotificationRequest
@@ -76,6 +80,8 @@ type Request struct {
 // Request. Each Field is the path of the field in the message. The rules:
 //   - status: required, and a value of [types.PublishFirmwareStatusEnumType]
 //     (section 3.81). The empty string wraps [types.ErrEmptyValue].
+//   - location: "Required if status is Published." When status is Published and
+//     location is empty, the error wraps [types.ErrEmptyValue].
 //   - requestId: integer, 0 <= val.
 //
 // Each field type checks its own rules in its constructor in ocpp21types;
@@ -99,6 +105,7 @@ func NewRequest(fields RequestFields) (Request, error) {
 			requestRequestIdMin,
 			math.MaxInt32,
 		),
+		checkLocation(fields),
 	)
 	if err != nil {
 		return Request{}, err
@@ -144,4 +151,20 @@ func (r Request) StatusInfo() *types.StatusInfoType {
 // field is absent.
 func (r Request) CustomData() *types.CustomDataType {
 	return clone.Pointer(r.customData)
+}
+
+// checkLocation returns a [*types.ValidationError] when status is Published and
+// location is empty (section 1.61.1).
+func checkLocation(fields RequestFields) error {
+	if fields.Status != types.PublishFirmwareStatusEnumTypePublished ||
+		len(fields.Location) != noLocations {
+		return nil
+	}
+
+	return check.Empty(
+		"location",
+		"string[0..2000], 0..*",
+		requestLocationRule,
+		requestSection,
+	)
 }
