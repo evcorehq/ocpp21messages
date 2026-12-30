@@ -2,7 +2,7 @@ package sendlocallist
 
 import (
 	"errors"
-	"slices"
+	"strings"
 
 	"github.com/evcorehq/ocpp21messages/internal/check"
 	"github.com/evcorehq/ocpp21messages/internal/clone"
@@ -20,14 +20,31 @@ const (
 	// 1.72.1.
 	requestUniqueRule = "All IdTokens in the localAuthorizationList MUST " +
 		"be unique, no duplicate values are allowed."
+	// idTokenInfoRule is the rule of idTokenInfo in AuthorizationData,
+	// section 2.7.
+	idTokenInfoRule = "Optional. Required when UpdateType is Full. This " +
+		"contains information about authorization status, expiry and " +
+		"group id. For a Differential update the following applies: If " +
+		"this element is present, then this entry SHALL be added or " +
+		"updated in the Local Authorization List. If this element is " +
+		"absent, the entry for this IdToken in the Local " +
+		"Authorization List SHALL be deleted."
+	// authorizationDataSection is the section of Part 2 that defines
+	// AuthorizationData.
+	authorizationDataSection = "Datatypes 2.7"
 	// localAuthorizationListField is the spec name of
 	// localAuthorizationList.
 	localAuthorizationListField = "localAuthorizationList"
 	// idTokenPath is the path of idToken inside an item of
 	// localAuthorizationList.
 	idTokenPath = ".idToken"
+	// idTokenInfoPath is the path of idTokenInfo inside an item of
+	// localAuthorizationList.
+	idTokenInfoPath = ".idTokenInfo"
 	// idTokenType is the OCPP type of idToken.
 	idTokenType = "IdTokenType"
+	// idTokenInfoType is the OCPP type of idTokenInfo.
+	idTokenInfoType = "IdTokenInfoType"
 )
 
 // RequestFields holds the fields of a SendLocalListRequest message (section
@@ -86,6 +103,11 @@ type Request struct {
 //     as identifierString requires, and their types are equal. The error is
 //     for the later item, such as "localAuthorizationList[1].idToken", and
 //     wraps [types.ErrInvalidValue].
+//   - localAuthorizationList: when updateType is Full, each item needs
+//     idTokenInfo. Section 2.7 says of idTokenInfo: "Required when
+//     UpdateType is Full." The error is for the item, such as
+//     "localAuthorizationList[0].idTokenInfo", and wraps
+//     [types.ErrEmptyValue].
 //
 // Each field type checks its own rules in its constructor in ocpp21types;
 // NewRequest does not check them again.
@@ -100,6 +122,7 @@ func NewRequest(fields RequestFields) (Request, error) {
 			"Enumerations 3.107",
 		),
 		checkUnique(fields.LocalAuthorizationList),
+		checkFull(fields),
 	)
 	if err != nil {
 		return Request{}, err
@@ -113,21 +136,28 @@ func NewRequest(fields RequestFields) (Request, error) {
 	}, nil
 }
 
+// idTokenKey is an IdToken without its case: section 1.72.1 compares idToken
+// and type, and an identifierString ignores the case.
+type idTokenKey struct {
+	idToken string
+	kind    string
+}
+
 // checkUnique returns a [*types.ValidationError] for each item of list
 // whose IdToken an earlier item already has (section 1.72.1).
 func checkUnique(list []types.AuthorizationData) error {
 	var errs []error
 
+	seen := make(map[idTokenKey]struct{}, len(list))
+
 	for index, item := range list {
 		idToken := item.IdToken()
+		key := idTokenKey{
+			idToken: strings.ToLower(idToken.IdToken().Value()),
+			kind:    idToken.Type().Value(),
+		}
 
-		duplicate := slices.ContainsFunc(
-			list[:index],
-			func(earlier types.AuthorizationData) bool {
-				return sameIdToken(earlier.IdToken(), idToken)
-			},
-		)
-		if duplicate {
+		if _, duplicate := seen[key]; duplicate {
 			errs = append(errs, check.Invalid(
 				check.Index(localAuthorizationListField, index)+idTokenPath,
 				idTokenType,
@@ -136,16 +166,36 @@ func checkUnique(list []types.AuthorizationData) error {
 				requestSection,
 			))
 		}
+
+		seen[key] = struct{}{}
 	}
 
 	return errors.Join(errs...)
 }
 
-// sameIdToken reports whether two IdTokens are the same: equal idToken
-// values, compared case-insensitively, and equal types.
-func sameIdToken(first, second types.IdTokenType) bool {
-	return first.IdToken().Equal(second.IdToken()) &&
-		first.Type().Value() == second.Type().Value()
+// checkFull returns a [*types.ValidationError] for each item of
+// localAuthorizationList without idTokenInfo when updateType is Full
+// (section 2.7).
+func checkFull(fields RequestFields) error {
+	if fields.UpdateType != types.UpdateEnumTypeFull {
+		return nil
+	}
+
+	var errs []error
+
+	for index, item := range fields.LocalAuthorizationList {
+		if item.IdTokenInfo() == nil {
+			errs = append(errs, check.Empty(
+				check.Index(localAuthorizationListField, index)+
+					idTokenInfoPath,
+				idTokenInfoType,
+				idTokenInfoRule,
+				authorizationDataSection,
+			))
+		}
+	}
+
+	return errors.Join(errs...)
 }
 
 // VersionNumber returns versionNumber (section 1.72.1): "In case of a full

@@ -17,6 +17,17 @@ section and links the pull request.
 
 ## [Unreleased]
 
+### Bug Fixes
+
+- `sendlocallist.NewRequest` refuses a Full update with an entry that has no
+  `idTokenInfo`. Datatypes 2.7 says "Required when UpdateType is Full."
+
+### Performance Improvements
+
+- `sendlocallist.NewRequest` looks for a repeated IdToken in one pass over the
+  list. Before, the time grew with the square of the number of entries: 40,000
+  entries took about 10 seconds.
+
 ### Build System
 
 - `make test-fuzz` fails when a package does not compile. Before, it left out the

@@ -340,6 +340,33 @@ func TestNewRequest_DuplicateIdToken(t *testing.T) {
 	}
 }
 
+func TestNewRequest_FullUpdate(t *testing.T) {
+	t.Parallel()
+
+	fields := requestAllFields()
+	fields.UpdateType = types.UpdateEnumTypeFull
+
+	_, err := sendlocallist.NewRequest(fields)
+	testutil.RequireFieldError(
+		t,
+		err,
+		"localAuthorizationList[0].idTokenInfo",
+		types.ErrEmptyValue,
+	)
+
+	item, err := types.NewAuthorizationData(types.AuthorizationDataFields{
+		IdTokenInfo: new(testutil.IdTokenInfoType()),
+		IdToken:     testutil.IdTokenType(),
+		CustomData:  nil,
+	})
+	testutil.RequireNoError(t, err)
+
+	fields.LocalAuthorizationList = []types.AuthorizationData{item}
+
+	_, err = sendlocallist.NewRequest(fields)
+	testutil.RequireNoError(t, err)
+}
+
 // authorizationData returns an AuthorizationData whose IdToken has the
 // value idToken and the type idTokenType.
 func authorizationData(
