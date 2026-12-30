@@ -124,7 +124,8 @@ func TestNewRequest_Copies(t *testing.T) {
 	requireRequest(t, message, requestAllFields())
 }
 
-// An absent list and an empty list are the same in a message.
+// Section 1.61.1: location is "Required if status is Published." An absent list
+// and an empty list are the same in a message.
 func TestNewRequest_PublishedWithoutLocation(t *testing.T) {
 	t.Parallel()
 
