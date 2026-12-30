@@ -28,6 +28,15 @@ section and links the pull request.
   list. Before, the time grew with the square of the number of entries: 40,000
   entries took about 10 seconds.
 
+### Tests
+
+- A test checks that each constructor and each accessor uses the field of its
+  name. Two exchanged fields of one type, such as `report` and `clear`, passed
+  every test.
+- The race tests, the fuzz targets that only repeated `IsValid`, and the
+  benchmarks of messages that are not on a hot path are removed. They found no
+  fault that the other tests do not find.
+
 ### Build System
 
 - `make test-fuzz` fails when a package does not compile. Before, it left out the

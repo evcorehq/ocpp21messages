@@ -57,32 +57,6 @@ func FuzzGetDisplayMessagesRequest(f *testing.F) {
 	)
 }
 
-// FuzzGetDisplayMessagesResponse fuzzes the rules of status in
-// getdisplaymessages.NewResponse.
-func FuzzGetDisplayMessagesResponse(f *testing.F) {
-	f.Add(string(types.GetDisplayMessagesStatusEnumTypeAccepted))
-	f.Add(seedBogus)
-
-	f.Fuzz(
-		func(
-			t *testing.T,
-			status string,
-		) {
-			fields := sample.GetDisplayMessagesResponse()
-
-			var failing []string
-
-			statusItem := types.GetDisplayMessagesStatusEnumType(status)
-			statusBad := !statusItem.IsValid()
-			fields.Status = statusItem
-			failing = failIf(failing, "status", statusBad)
-
-			_, err := getdisplaymessages.NewResponse(fields)
-			requireFailing(t, err, failing)
-		},
-	)
-}
-
 const (
 	// seedBogus is not a value of any enumeration.
 	seedBogus = "Bogus"

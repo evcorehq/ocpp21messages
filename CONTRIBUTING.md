@@ -100,8 +100,10 @@ If your change touches pointers or slices:
 - Ensure constructors do not store caller-owned references.
 - Verify defensive copies in accessors for pointer and slice fields.
 - Keep `internal/testutil/sample` in step with the fields of the message:
-  the `race_test.go` of each package changes every pointer and slice of its
-  sample and checks that the message does not change.
+  the benchmarks and the fuzz targets build their messages from it.
+- Add each pointer and slice to the `Copies` test of the message. It changes
+  the fields that the caller passed in and the values that the accessors
+  return, and checks that the message does not change.
 
 ## Tests
 

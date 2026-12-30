@@ -43,37 +43,6 @@ func FuzzUpdateFirmwareRequest(f *testing.F) {
 	)
 }
 
-// FuzzUpdateFirmwareResponse fuzzes the rules of status in
-// updatefirmware.NewResponse.
-func FuzzUpdateFirmwareResponse(f *testing.F) {
-	f.Add(string(types.UpdateFirmwareStatusEnumTypeAccepted))
-	f.Add(seedBogus)
-
-	f.Fuzz(
-		func(
-			t *testing.T,
-			status string,
-		) {
-			fields := sample.UpdateFirmwareResponse()
-
-			var failing []string
-
-			statusItem := types.UpdateFirmwareStatusEnumType(status)
-			statusBad := !statusItem.IsValid()
-			fields.Status = statusItem
-			failing = failIf(failing, "status", statusBad)
-
-			_, err := updatefirmware.NewResponse(fields)
-			requireFailing(t, err, failing)
-		},
-	)
-}
-
-const (
-	// seedBogus is not a value of any enumeration.
-	seedBogus = "Bogus"
-)
-
 // integerOrSkip returns the Integer for value, or skips the input when
 // value is outside the range of the OCPP integer type.
 func integerOrSkip(t *testing.T, value int) types.Integer {

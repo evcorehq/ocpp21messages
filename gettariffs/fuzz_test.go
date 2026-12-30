@@ -42,36 +42,6 @@ func FuzzGetTariffsRequest(f *testing.F) {
 	)
 }
 
-// FuzzGetTariffsResponse fuzzes the rules of status in gettariffs.NewResponse.
-func FuzzGetTariffsResponse(f *testing.F) {
-	f.Add(string(types.TariffGetStatusEnumTypeAccepted))
-	f.Add(seedBogus)
-
-	f.Fuzz(
-		func(
-			t *testing.T,
-			status string,
-		) {
-			fields := sample.GetTariffsResponse()
-
-			var failing []string
-
-			statusItem := types.TariffGetStatusEnumType(status)
-			statusBad := !statusItem.IsValid()
-			fields.Status = statusItem
-			failing = failIf(failing, "status", statusBad)
-
-			_, err := gettariffs.NewResponse(fields)
-			requireFailing(t, err, failing)
-		},
-	)
-}
-
-const (
-	// seedBogus is not a value of any enumeration.
-	seedBogus = "Bogus"
-)
-
 // integerOrSkip returns the Integer for value, or skips the input when
 // value is outside the range of the OCPP integer type.
 func integerOrSkip(t *testing.T, value int) types.Integer {

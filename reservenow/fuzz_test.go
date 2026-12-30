@@ -50,36 +50,6 @@ func FuzzReserveNowRequest(f *testing.F) {
 	)
 }
 
-// FuzzReserveNowResponse fuzzes the rules of status in reservenow.NewResponse.
-func FuzzReserveNowResponse(f *testing.F) {
-	f.Add(string(types.ReserveNowStatusEnumTypeAccepted))
-	f.Add(seedBogus)
-
-	f.Fuzz(
-		func(
-			t *testing.T,
-			status string,
-		) {
-			fields := sample.ReserveNowResponse()
-
-			var failing []string
-
-			statusItem := types.ReserveNowStatusEnumType(status)
-			statusBad := !statusItem.IsValid()
-			fields.Status = statusItem
-			failing = failIf(failing, "status", statusBad)
-
-			_, err := reservenow.NewResponse(fields)
-			requireFailing(t, err, failing)
-		},
-	)
-}
-
-const (
-	// seedBogus is not a value of any enumeration.
-	seedBogus = "Bogus"
-)
-
 // integerOrSkip returns the Integer for value, or skips the input when
 // value is outside the range of the OCPP integer type.
 func integerOrSkip(t *testing.T, value int) types.Integer {

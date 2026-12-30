@@ -113,7 +113,6 @@ reader of pkg.go.dev cannot import it.
 | [`PriceRuleStackType`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/testutil#PriceRuleStackType) | PriceRuleStackType returns a valid PriceRuleStackType with its required fields. |
 | [`PriceRuleType`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/testutil#PriceRuleType) | PriceRuleType returns a valid PriceRuleType with its required fields. |
 | [`PriceType`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/testutil#PriceType) | PriceType returns a valid PriceType with its required fields. |
-| [`RaceOf`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/testutil#RaceOf) | RaceOf returns a test that builds a message from fields, then changes the fields (worker 0) while the other workers compare the message with a second message built from new fields. |
 | [`RationalNumberType`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/testutil#RationalNumberType) | RationalNumberType returns a valid RationalNumberType with its required fields. |
 | [`ReactivePowerParamsType`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/testutil#ReactivePowerParamsType) | ReactivePowerParamsType returns a valid ReactivePowerParamsType with its required fields. |
 | [`RelativeTimeIntervalType`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/testutil#RelativeTimeIntervalType) | RelativeTimeIntervalType returns a valid RelativeTimeIntervalType with its required fields. |
@@ -121,7 +120,6 @@ reader of pkg.go.dev cannot import it.
 | [`RequireEqual`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/testutil#RequireEqual) | RequireEqual fails the test unless got and want are deeply equal. |
 | [`RequireFieldError`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/testutil#RequireFieldError) | RequireFieldError fails the test unless err holds at least one \*types.ValidationError and the Field of each one is field or a path inside it, such as "field.status" or "field\[0\]". |
 | [`RequireNoError`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/testutil#RequireNoError) | RequireNoError fails the test now if err is not nil. |
-| [`RunConcurrent`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/testutil#RunConcurrent) | RunConcurrent runs check raceIterations times in each of raceWorkers goroutines, and fails t with the first error that check returns. |
 | [`SalesTariffEntryType`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/testutil#SalesTariffEntryType) | SalesTariffEntryType returns a valid SalesTariffEntryType with its required fields. |
 | [`SalesTariffType`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/testutil#SalesTariffType) | SalesTariffType returns a valid SalesTariffType with its required fields. |
 | [`SampledValueType`](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/internal/testutil#SampledValueType) | SampledValueType returns a valid SampledValueType with its required fields. |

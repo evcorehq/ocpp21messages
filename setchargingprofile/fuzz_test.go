@@ -43,37 +43,6 @@ func FuzzSetChargingProfileRequest(f *testing.F) {
 	)
 }
 
-// FuzzSetChargingProfileResponse fuzzes the rules of status in
-// setchargingprofile.NewResponse.
-func FuzzSetChargingProfileResponse(f *testing.F) {
-	f.Add(string(types.ChargingProfileStatusEnumTypeAccepted))
-	f.Add(seedBogus)
-
-	f.Fuzz(
-		func(
-			t *testing.T,
-			status string,
-		) {
-			fields := sample.SetChargingProfileResponse()
-
-			var failing []string
-
-			statusItem := types.ChargingProfileStatusEnumType(status)
-			statusBad := !statusItem.IsValid()
-			fields.Status = statusItem
-			failing = failIf(failing, "status", statusBad)
-
-			_, err := setchargingprofile.NewResponse(fields)
-			requireFailing(t, err, failing)
-		},
-	)
-}
-
-const (
-	// seedBogus is not a value of any enumeration.
-	seedBogus = "Bogus"
-)
-
 // integerOrSkip returns the Integer for value, or skips the input when
 // value is outside the range of the OCPP integer type.
 func integerOrSkip(t *testing.T, value int) types.Integer {

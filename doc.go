@@ -5,7 +5,7 @@
 // This root package holds only the overview. Each message has a package of
 // its own, named after the message in lower case, such as authorize or
 // transactionevent. The module holds all 91 messages, checked against the
-// official JSON schemas of Part 3, with fuzz, race and benchmark suites.
+// official JSON schemas of Part 3, with fuzz targets and benchmarks.
 // v1.0.0 is the first stable release.
 //
 // # Scope

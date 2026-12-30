@@ -12,32 +12,6 @@ import (
 	types "github.com/evcorehq/ocpp21types"
 )
 
-// FuzzSetDERControlRequest fuzzes the rules of controlType in
-// setdercontrol.NewRequest.
-func FuzzSetDERControlRequest(f *testing.F) {
-	f.Add(string(types.DERControlEnumTypeEnterService))
-	f.Add(seedBogus)
-
-	f.Fuzz(
-		func(
-			t *testing.T,
-			controlType string,
-		) {
-			fields := sample.SetDERControlRequest()
-
-			var failing []string
-
-			controlTypeItem := types.DERControlEnumType(controlType)
-			controlTypeBad := !controlTypeItem.IsValid()
-			fields.ControlType = controlTypeItem
-			failing = failIf(failing, "controlType", controlTypeBad)
-
-			_, err := setdercontrol.NewRequest(fields)
-			requireFailing(t, err, failing)
-		},
-	)
-}
-
 // FuzzSetDERControlResponse fuzzes the rules of status and supersededIds in
 // setdercontrol.NewResponse.
 func FuzzSetDERControlResponse(f *testing.F) {
