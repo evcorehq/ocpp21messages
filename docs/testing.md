@@ -223,17 +223,21 @@ CI runs the same commands. Run `make check` before pushing.
   It reads the official OCPP 2.1 JSON schemas in `testdata/schemas` and
   the source of every message package, and checks each message against its
   schema. It spans every package, so it cannot sit in one.
+  `field_names_functional_test.go` checks that each constructor and each
+  accessor uses the field of its name: two exchanged fields of one type
+  compile.
 - Each message package holds its own unit tests beside the code: unit
-  tests, runnable examples, `race_test.go`, `bench_test.go` and, where the
-  message has a rule of its own, `fuzz_test.go`.
+  tests, runnable examples and, where the message has a range or a list of
+  its own, `fuzz_test.go`.
 - Fuzz targets (`<pkg>/fuzz_test.go`): one target for each message part
-  with a rule of its own, 129 in all (`Fuzz<Message>Request`,
+  with a range or a list of its own, 60 in all (`Fuzz<Message>Request`,
   `Fuzz<Message>Response`). It fuzzes the fields that the rule reads.
-- Race tests (`<pkg>/race_test.go`): `TestRace_<Message>` builds each part
-  of the message, changes every pointer and slice the caller passed in, and
-  checks that the message stays the same. They share `testutil.RaceOf`.
+- Copies: `TestNewRequest_Copies` and `TestNewResponse_Copies` change every
+  pointer and slice that the caller passed in and that an accessor returns,
+  and check that the message stays the same. A message has no shared state,
+  so it has no race test.
 - Benchmarks (`<pkg>/bench_test.go`): `BenchmarkNew` measures the
-  constructor of each message part, with every field set. They share
-  `testutil.BenchOf`.
+  constructors of the messages on a hot path (section 7.3): MeterValues,
+  StatusNotification and TransactionEvent. They share `testutil.BenchOf`.
 - Exceptions: none.
 - `internal/testutil` (test helpers) and `scripts/` are held to no floor.

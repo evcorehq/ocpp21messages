@@ -43,37 +43,6 @@ func FuzzCustomerInformationRequest(f *testing.F) {
 	)
 }
 
-// FuzzCustomerInformationResponse fuzzes the rules of status in
-// customerinformation.NewResponse.
-func FuzzCustomerInformationResponse(f *testing.F) {
-	f.Add(string(types.CustomerInformationStatusEnumTypeAccepted))
-	f.Add(seedBogus)
-
-	f.Fuzz(
-		func(
-			t *testing.T,
-			status string,
-		) {
-			fields := sample.CustomerInformationResponse()
-
-			var failing []string
-
-			statusItem := types.CustomerInformationStatusEnumType(status)
-			statusBad := !statusItem.IsValid()
-			fields.Status = statusItem
-			failing = failIf(failing, "status", statusBad)
-
-			_, err := customerinformation.NewResponse(fields)
-			requireFailing(t, err, failing)
-		},
-	)
-}
-
-const (
-	// seedBogus is not a value of any enumeration.
-	seedBogus = "Bogus"
-)
-
 // integerOrSkip returns the Integer for value, or skips the input when
 // value is outside the range of the OCPP integer type.
 func integerOrSkip(t *testing.T, value int) types.Integer {

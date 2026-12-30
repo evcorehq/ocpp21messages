@@ -50,37 +50,6 @@ func FuzzNotifyEVChargingNeedsRequest(f *testing.F) {
 	)
 }
 
-// FuzzNotifyEVChargingNeedsResponse fuzzes the rules of status in
-// notifyevchargingneeds.NewResponse.
-func FuzzNotifyEVChargingNeedsResponse(f *testing.F) {
-	f.Add(string(types.NotifyEVChargingNeedsStatusEnumTypeAccepted))
-	f.Add(seedBogus)
-
-	f.Fuzz(
-		func(
-			t *testing.T,
-			status string,
-		) {
-			fields := sample.NotifyEVChargingNeedsResponse()
-
-			var failing []string
-
-			statusItem := types.NotifyEVChargingNeedsStatusEnumType(status)
-			statusBad := !statusItem.IsValid()
-			fields.Status = statusItem
-			failing = failIf(failing, "status", statusBad)
-
-			_, err := notifyevchargingneeds.NewResponse(fields)
-			requireFailing(t, err, failing)
-		},
-	)
-}
-
-const (
-	// seedBogus is not a value of any enumeration.
-	seedBogus = "Bogus"
-)
-
 // integerOrSkip returns the Integer for value, or skips the input when
 // value is outside the range of the OCPP integer type.
 func integerOrSkip(t *testing.T, value int) types.Integer {

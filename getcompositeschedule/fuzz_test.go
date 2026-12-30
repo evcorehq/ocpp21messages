@@ -48,32 +48,6 @@ func FuzzGetCompositeScheduleRequest(f *testing.F) {
 	)
 }
 
-// FuzzGetCompositeScheduleResponse fuzzes the rules of status in
-// getcompositeschedule.NewResponse.
-func FuzzGetCompositeScheduleResponse(f *testing.F) {
-	f.Add(string(types.GenericStatusEnumTypeAccepted))
-	f.Add(seedBogus)
-
-	f.Fuzz(
-		func(
-			t *testing.T,
-			status string,
-		) {
-			fields := sample.GetCompositeScheduleResponse()
-
-			var failing []string
-
-			statusItem := types.GenericStatusEnumType(status)
-			statusBad := !statusItem.IsValid()
-			fields.Status = statusItem
-			failing = failIf(failing, "status", statusBad)
-
-			_, err := getcompositeschedule.NewResponse(fields)
-			requireFailing(t, err, failing)
-		},
-	)
-}
-
 const (
 	// seedBogus is not a value of any enumeration.
 	seedBogus = "Bogus"

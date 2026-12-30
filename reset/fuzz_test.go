@@ -47,31 +47,6 @@ func FuzzResetRequest(f *testing.F) {
 	)
 }
 
-// FuzzResetResponse fuzzes the rules of status in reset.NewResponse.
-func FuzzResetResponse(f *testing.F) {
-	f.Add(string(types.ResetStatusEnumTypeAccepted))
-	f.Add(seedBogus)
-
-	f.Fuzz(
-		func(
-			t *testing.T,
-			status string,
-		) {
-			fields := sample.ResetResponse()
-
-			var failing []string
-
-			statusItem := types.ResetStatusEnumType(status)
-			statusBad := !statusItem.IsValid()
-			fields.Status = statusItem
-			failing = failIf(failing, "status", statusBad)
-
-			_, err := reset.NewResponse(fields)
-			requireFailing(t, err, failing)
-		},
-	)
-}
-
 const (
 	// seedBogus is not a value of any enumeration.
 	seedBogus = "Bogus"

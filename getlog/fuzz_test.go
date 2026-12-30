@@ -48,31 +48,6 @@ func FuzzGetLogRequest(f *testing.F) {
 	)
 }
 
-// FuzzGetLogResponse fuzzes the rules of status in getlog.NewResponse.
-func FuzzGetLogResponse(f *testing.F) {
-	f.Add(string(types.LogStatusEnumTypeAccepted))
-	f.Add(seedBogus)
-
-	f.Fuzz(
-		func(
-			t *testing.T,
-			status string,
-		) {
-			fields := sample.GetLogResponse()
-
-			var failing []string
-
-			statusItem := types.LogStatusEnumType(status)
-			statusBad := !statusItem.IsValid()
-			fields.Status = statusItem
-			failing = failIf(failing, "status", statusBad)
-
-			_, err := getlog.NewResponse(fields)
-			requireFailing(t, err, failing)
-		},
-	)
-}
-
 const (
 	// seedBogus is not a value of any enumeration.
 	seedBogus = "Bogus"

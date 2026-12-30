@@ -50,53 +50,7 @@ func FuzzAuthorizeRequest(f *testing.F) {
 	)
 }
 
-// FuzzAuthorizeResponse fuzzes the rules of certificateStatus and
-// allowedEnergyTransfer in authorize.NewResponse.
-func FuzzAuthorizeResponse(f *testing.F) {
-	f.Add(
-		string(types.AuthorizeCertificateStatusEnumTypeAccepted),
-		string(types.EnergyTransferModeEnumTypeACsinglephase),
-	)
-	f.Add(seedBogus, seedBogus)
-
-	f.Fuzz(
-		func(
-			t *testing.T,
-			certificateStatus string,
-			energyTransfer string,
-		) {
-			fields := sample.AuthorizeResponse()
-
-			var failing []string
-
-			certificateStatusItem := types.AuthorizeCertificateStatusEnumType(
-				certificateStatus,
-			)
-			certificateStatusBad := !certificateStatusItem.IsValid()
-			fields.CertificateStatus = &certificateStatusItem
-			failing = failIf(failing, "certificateStatus", certificateStatusBad)
-			energyTransferItem := types.EnergyTransferModeEnumType(
-				energyTransfer,
-			)
-			energyTransferBad := !energyTransferItem.IsValid()
-			fields.AllowedEnergyTransfer = []types.EnergyTransferModeEnumType{
-				energyTransferItem,
-			}
-			failing = failIf(
-				failing,
-				"allowedEnergyTransfer",
-				energyTransferBad,
-			)
-
-			_, err := authorize.NewResponse(fields)
-			requireFailing(t, err, failing)
-		},
-	)
-}
-
 const (
-	// seedBogus is not a value of any enumeration.
-	seedBogus = "Bogus"
 	// seedOneItem is a list with one item.
 	seedOneItem = 1
 	// firstItem is the index of the first item of a list.

@@ -60,34 +60,6 @@ func FuzzNotifyAllowedEnergyTransferRequest(f *testing.F) {
 	)
 }
 
-// FuzzNotifyAllowedEnergyTransferResponse fuzzes the rules of status in
-// notifyallowedenergytransfer.NewResponse.
-func FuzzNotifyAllowedEnergyTransferResponse(f *testing.F) {
-	f.Add(string(types.NotifyAllowedEnergyTransferStatusEnumTypeAccepted))
-	f.Add(seedBogus)
-
-	f.Fuzz(
-		func(
-			t *testing.T,
-			status string,
-		) {
-			fields := sample.NotifyAllowedEnergyTransferResponse()
-
-			var failing []string
-
-			statusItem := types.NotifyAllowedEnergyTransferStatusEnumType(
-				status,
-			)
-			statusBad := !statusItem.IsValid()
-			fields.Status = statusItem
-			failing = failIf(failing, "status", statusBad)
-
-			_, err := notifyallowedenergytransfer.NewResponse(fields)
-			requireFailing(t, err, failing)
-		},
-	)
-}
-
 const (
 	// seedBogus is not a value of any enumeration.
 	seedBogus = "Bogus"

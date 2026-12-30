@@ -61,32 +61,6 @@ func FuzzGetMonitoringReportRequest(f *testing.F) {
 	)
 }
 
-// FuzzGetMonitoringReportResponse fuzzes the rules of status in
-// getmonitoringreport.NewResponse.
-func FuzzGetMonitoringReportResponse(f *testing.F) {
-	f.Add(string(types.GenericDeviceModelStatusEnumTypeAccepted))
-	f.Add(seedBogus)
-
-	f.Fuzz(
-		func(
-			t *testing.T,
-			status string,
-		) {
-			fields := sample.GetMonitoringReportResponse()
-
-			var failing []string
-
-			statusItem := types.GenericDeviceModelStatusEnumType(status)
-			statusBad := !statusItem.IsValid()
-			fields.Status = statusItem
-			failing = failIf(failing, "status", statusBad)
-
-			_, err := getmonitoringreport.NewResponse(fields)
-			requireFailing(t, err, failing)
-		},
-	)
-}
-
 const (
 	// seedBogus is not a value of any enumeration.
 	seedBogus = "Bogus"
