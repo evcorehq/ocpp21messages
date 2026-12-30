@@ -23,8 +23,10 @@ section and links the pull request.
   Published and no location: "Required if status is Published" (Part 2,
   Messages, section 1.61.1).
   ([#37](https://github.com/evcorehq/ocpp21messages/pull/37))
-- An error about more than six decimal places names the field of a phase as the
-  spec does, such as `limit_L2` instead of `limitL2`.
+- `setchargingprofile.NewRequest` and the other constructors of messages to the
+  Charging Station name the field of a phase as the spec does in an error about
+  more than six decimal places (Part 2, Generic, section 2.1.4), such as
+  `limit_L2` instead of `limitL2`.
   ([#37](https://github.com/evcorehq/ocpp21messages/pull/37))
 
 ### Build System
