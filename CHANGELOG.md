@@ -35,6 +35,7 @@ section and links the pull request.
   `reportchargingprofiles.NewRequest` takes a profile with the purpose
   ChargingStationExternalConstraints and a `randomizedDelay` (Smart Charging,
   K01.FR.95).
+  ([#41](https://github.com/evcorehq/ocpp21messages/pull/41))
 
 ### Documentation
 
