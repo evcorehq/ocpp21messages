@@ -17,6 +17,8 @@ section and links the pull request.
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-31
+
 ### Bug Fixes
 
 - `publishfirmwarestatusnotification.NewRequest` refuses a request with status
@@ -28,6 +30,12 @@ section and links the pull request.
   more than six decimal places (Part 2, Generic, section 2.1.4), such as
   `limit_L2` instead of `limitL2`.
   ([#37](https://github.com/evcorehq/ocpp21messages/pull/37))
+- The constructors take the rules of `ocpp21types` v1.2.0. A dateTime can have a
+  leap second, such as `2016-12-31T23:59:60Z` (RFC 3339, section 5.7).
+  `reportchargingprofiles.NewRequest` takes a profile with the purpose
+  ChargingStationExternalConstraints and a `randomizedDelay` (Smart Charging,
+  K01.FR.95).
+  ([#41](https://github.com/evcorehq/ocpp21messages/pull/41))
 
 ### Documentation
 
@@ -265,7 +273,8 @@ constructor.
   `internal/testutil/sample`
   ([#12](https://github.com/evcorehq/ocpp21messages/pull/12)).
 
-[Unreleased]: https://github.com/evcorehq/ocpp21messages/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/evcorehq/ocpp21messages/compare/v1.2.2...HEAD
+[1.2.2]: https://github.com/evcorehq/ocpp21messages/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/evcorehq/ocpp21messages/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/evcorehq/ocpp21messages/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/evcorehq/ocpp21messages/compare/v1.1.0...v1.1.1
