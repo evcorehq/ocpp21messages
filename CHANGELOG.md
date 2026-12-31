@@ -29,6 +29,12 @@ section and links the pull request.
   `limit_L2` instead of `limitL2`.
   ([#37](https://github.com/evcorehq/ocpp21messages/pull/37))
 
+### Documentation
+
+- Package `firmwarestatusnotification` says why a missing requestId is accepted
+  with every status: L01.FR.20 and the table of the message contradict each
+  other.
+
 ### Build System
 
 - Each pull request runs the strictness suite of `ocpp-conformance`: rules of the

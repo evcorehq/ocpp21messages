@@ -20,6 +20,13 @@ definition of the FirmwareStatusNotificationResponse PDU sent by the CSMS to the
 Charging Station in response to a FirmwareStatusNotificationRequest. No fields
 are defined."
 
+The spec says two different things about requestId. L01.FR.20 makes it mandatory
+for every status except Idle. The field also may be absent when "the message was
+triggered by a TriggerMessageRequest AND there is no firmware update ongoing",
+and such a message can have another status, the last one that was sent
+(L01.FR.26). A message value does not hold why the Charging Station sent it, so
+this package accepts a missing requestId with every status.
+
 The package reference also explains:
 
 - [Messages](https://pkg.go.dev/github.com/evcorehq/ocpp21messages/firmwarestatusnotification#hdr-Messages)
