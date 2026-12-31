@@ -30,6 +30,11 @@ section and links the pull request.
   more than six decimal places (Part 2, Generic, section 2.1.4), such as
   `limit_L2` instead of `limitL2`.
   ([#37](https://github.com/evcorehq/ocpp21messages/pull/37))
+- The constructors take the rules of `ocpp21types` v1.2.0. A dateTime can have a
+  leap second, such as `2016-12-31T23:59:60Z` (RFC 3339, section 5.7).
+  `reportchargingprofiles.NewRequest` takes a profile with the purpose
+  ChargingStationExternalConstraints and a `randomizedDelay` (Smart Charging,
+  K01.FR.95).
 
 ### Documentation
 
